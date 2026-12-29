@@ -49,22 +49,13 @@ class ScrollFilm {
    v.src = url;
    v.load();
   };
-  if(location.protocol === 'file:') return attach(src);
-  fetch(src,{signal}).then(response => {
-   if(!response.ok) throw new Error('Film unavailable');
-   return response.blob();
-  }).then(data=>{
-   if(signal.aborted) return;
-   this.objectURL = URL.createObjectURL(data.type === 'video/mp4' ? data : data.slice(0,data.size,'video/mp4'));
-   attach(this.objectURL);
-  }).catch(()=>{if(!signal.aborted)attach(src)});
+  attach(src);
  }
  set(seconds) {
   if (!this.name) return;
   this.target = Math.max(0, Math.min(this.seconds, seconds));
   if(!this.seekVideo()) {
-   if(this.failed || this.video.readyState<2 || !this.canvas.hidden) this.showSample();
-   else if(!this.timer) this.timer=setTimeout(()=>{this.timer=0;this.showSample()},130);
+   if(this.failed) this.showSample();
   }
  }
  seekVideo(){
