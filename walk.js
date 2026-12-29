@@ -817,14 +817,20 @@ function libraryArticle(a){
 }
 
 let galleryCat='',gallerySel=0;
-const galleryCats=[['guaj','Guaj'],['akrilik','Akrilik'],['mimari','Mimari'],['dijital','Dijital'],['diger','Diğer']];
+const galleryCats=[['guaj','Guaj','Gouache'],['akrilik','Akrilik','Acrylic'],['mimari','Mimari','Architecture'],['dijital','Dijital','Digital'],['diger','Diğer','Other']];
+function galCatLabel(key){
+ const isEn=typeof siteLang!=='undefined'&&siteLang==='en';
+ const c=galleryCats.find(x=>x[0]===key);
+ return c?(isEn?c[2]:c[1]):(isEn?'Gallery':'Galeri');
+}
 function galFiltered(cat){
  const all=typeof galleryPosts!=='undefined'?galleryPosts:[];
  return cat?all.filter(p=>p.category===cat):all;
 }
 function galleryCardsHtml(cat){
+ const isEn=typeof siteLang!=='undefined'&&siteLang==='en';
  const posts=galFiltered(cat);
- if(!posts.length)return '<p class="gallery-empty">Bu kategoride henüz çalışma eklenmedi.</p>';
+ if(!posts.length)return '<p class="gallery-empty">'+(isEn?'No works in this category yet.':'Bu kategoride henüz çalışma eklenmedi.')+'</p>';
  return posts.map(p=>{
   const hasImg=p.images&&p.images.length>0,hasVid=p.videos&&p.videos.length>0;
   const thumb=hasImg?'<img src="'+safeText(p.images[0])+'" alt="" loading="lazy">':(hasVid?'<video src="'+safeText(p.videos[0])+'#t=0.5" muted playsinline preload="metadata"></video>':'');
@@ -840,7 +846,8 @@ window.setGalleryCat=function(cat){
  document.querySelectorAll('.gallery-cat-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.cat===galleryCat));
 };
 function galleryGridHtml(){
- const tabs='<div class="gallery-cats" role="tablist" aria-label="Galeri kategorileri">'+galleryCats.map(([k,lbl])=>'<button type="button" class="gallery-cat-btn'+(galleryCat===k?' is-active':'')+'" data-cat="'+k+'" onclick="setGalleryCat(\''+k+'\')">'+lbl+'</button>').join('')+'</div>';
+ const isEn=typeof siteLang!=='undefined'&&siteLang==='en';
+ const tabs='<div class="gallery-cats" role="tablist" aria-label="'+(isEn?'Gallery categories':'Galeri kategorileri')+'">'+galleryCats.map(([k,tr,en])=>'<button type="button" class="gallery-cat-btn'+(galleryCat===k?' is-active':'')+'" data-cat="'+k+'" onclick="setGalleryCat(\''+k+'\')">'+(isEn?en:tr)+'</button>').join('')+'</div>';
  return tabs+'<div class="ig-grid" id="igGrid">'+galleryCardsHtml(galleryCat)+'</div>';
 }
 let galSlideList=[];
@@ -862,20 +869,21 @@ window.selectGallerySlide=function(idx){
  document.querySelectorAll('.gal-thumb').forEach((b,i)=>b.classList.toggle('is-active',i===idx));
 };
 function galleryPostPage(p){
+ const isEn=typeof siteLang!=='undefined'&&siteLang==='en';
  if(p&&p.category)galleryCat=p.category;
  const posts=galFiltered(galleryCat);
  const idx=posts.findIndex(x=>x.shortcode===p.shortcode);
  const prev=idx>0?posts[idx-1]:null,next=idx>=0&&idx<posts.length-1?posts[idx+1]:null;
- const catObj=galleryCats.find(c=>c[0]===galleryCat)||['','Galeri'];
+ const catLabel=galCatLabel(galleryCat);
  const imgs=p.images||[],vids=p.videos||[];
  galSlideList=[];
  for(const v of vids){
   if(imgs.length===0&&vids.length===1){
-   galSlideList.push({type:'vid',src:v,t:1,label:'01'});
-   galSlideList.push({type:'vid',src:v,t:12,label:'02'});
-   galSlideList.push({type:'vid',src:v,t:30,label:'03'});
+   galSlideList.push({type:'vid',src:v,t:1});
+   galSlideList.push({type:'vid',src:v,t:12});
+   galSlideList.push({type:'vid',src:v,t:30});
   }else{
-   galSlideList.push({type:'vid',src:v,t:0.5,label:'Video'});
+   galSlideList.push({type:'vid',src:v,t:0.5});
   }
  }
  for(const im of imgs){galSlideList.push({type:'img',src:im});}
@@ -888,9 +896,10 @@ function galleryPostPage(p){
  for(const ln of lines){if(/^(\s*#\S+\s*)+$/.test(ln)||/^Tags:\s*$/i.test(ln))tagLines.push(ln);else mainLines.push(ln);}
  const mainText=mainLines.join('\n').trim();
  const tagText=tagLines.filter(l=>!/^Tags:\s*$/i.test(l)).join(' ').trim();
- const infoBody=(mainText?'<p>'+safeText(mainText)+'</p>':'<p class="gal-info-empty">Bu çalışma için açıklama alanı.</p>')+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'');
- const infoNav='<div class="gal-info-nav">'+(prev?'<a class="crumb" href="#galeri-'+safeText(prev.shortcode)+'">← Önceki</a>':'<span></span>')+(next?'<a class="crumb" href="#galeri-'+safeText(next.shortcode)+'">Sonraki →</a>':'<span></span>')+'</div>';
- return link('galeri','← Galeriye dön')+'<div class="gal-showcase" style="margin-top:20px"><aside class="gal-sidebar"><div class="gal-side-head"><p class="gal-side-kicker">'+safeText(catObj[1])+'</p><h3 class="gal-side-title">'+galSlideList.length+' Kare</h3></div><div class="gal-thumbs">'+thumbs+'</div></aside><div class="gal-stage-wrap"><div class="gal-stage"><div class="gal-stage-media" id="galStageMedia">'+galRenderSlide(galSlideList[0])+'</div></div></div><div class="gal-info-pane"><div><p class="gal-side-kicker">'+safeText(catObj[1])+'</p><h3>Çalışma Notu</h3>'+infoBody+'</div>'+infoNav+'</div></div>';
+ const emptyTxt=isEn?'Notes for this artwork.':'Bu çalışma için açıklama alanı.';
+ const infoBody=(mainText?'<p>'+safeText(mainText)+'</p>':'<p class="gal-info-empty">'+emptyTxt+'</p>')+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'');
+ const infoNav='<div class="gal-info-nav">'+(prev?'<a class="crumb" href="#galeri-'+safeText(prev.shortcode)+'">'+(isEn?'← Previous':'← Önceki')+'</a>':'<span></span>')+(next?'<a class="crumb" href="#galeri-'+safeText(next.shortcode)+'">'+(isEn?'Next →':'Sonraki →')+'</a>':'<span></span>')+'</div>';
+ return link('galeri',isEn?'← Back to Gallery':'← Galeriye dön')+'<div class="gal-showcase" style="margin-top:20px"><aside class="gal-sidebar"><div class="gal-side-head"><p class="gal-side-kicker">'+safeText(catLabel)+'</p></div><div class="gal-thumbs">'+thumbs+'</div></aside><div class="gal-stage-wrap"><div class="gal-stage"><div class="gal-stage-media" id="galStageMedia">'+galRenderSlide(galSlideList[0])+'</div></div></div><div class="gal-info-pane"><div><p class="gal-side-kicker">'+safeText(catLabel)+'</p><h3>'+(isEn?'Artwork Note':'Çalışma Notu')+'</h3>'+infoBody+'</div>'+infoNav+'</div></div>';
 }
 let digitalProj='kidosense';
 const digitalProjects={
