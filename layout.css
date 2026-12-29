@@ -156,9 +156,9 @@ body.workshop-view .workshop-intro::before,body.digital-view .workshop-intro::be
 body.digital-view .workshop-intro.dig-intro::before{background-image:url(digital-assets/digital-banner.webp)!important;background-position:center right!important;background-size:cover!important}
 body.workshop-view .workshop-intro::after,body.digital-view .workshop-intro::after{content:''!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(14,5,9,.78) 0%,rgba(14,5,9,.38) 42%,transparent 76%)!important;mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 66%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 66%,transparent 100%)!important}
 html[data-theme=light] body.workshop-view .workshop-intro::after,html[data-theme=light] body.digital-view .workshop-intro::after{background:linear-gradient(90deg,rgba(242,228,204,.82) 0%,rgba(242,228,204,.38) 42%,transparent 76%)!important;mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 66%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 66%,transparent 100%)!important}
-body.workshop-view .workshop-intro>*,body.digital-view .workshop-intro>*{position:relative;z-index:1;max-width:560px}
-body.workshop-view .workshop-intro h1,body.digital-view .workshop-intro h1{max-width:16ch!important}
-body.workshop-view .workshop-intro p,body.digital-view .workshop-intro p{max-width:52ch!important}
+body.workshop-view .workshop-intro>*,body.digital-view .workshop-intro>*{position:relative;z-index:1;max-width:420px}
+body.workshop-view .workshop-intro h1,body.digital-view .workshop-intro h1{max-width:12ch!important}
+body.workshop-view .workshop-intro p,body.digital-view .workshop-intro p{max-width:34ch!important}
 body.workshop-view .ludi-hero{background:transparent!important}
 body.workshop-view .ludi-hero::before,body.workshop-view .ludi-hero::after{background:none!important}
 .archive-text .painted-media,.workshop-wrap .painted-media,.workshop-wrap .ludi-board,.workshop-wrap .ludi-step-art.is-map{padding:0!important;border:0!important;background:transparent!important}
