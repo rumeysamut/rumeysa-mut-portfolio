@@ -1026,18 +1026,18 @@ function digProjectHtml(key){
  const palTitle=(lang==='en')?'Colour Palette':'Renk Paleti';
  const typeLabel=(lang==='en')?'Typography':'Tipografi';
  const palCard='<div class="dig-bento-palette"><div class="dig-pal-head"><h3>'+palTitle+'</h3><span>'+safeText(d.name)+' · UI / UX</span></div><div class="dig-pal-bars">'+palette.map(([c,isLight])=>'<div class="dig-pal-bar'+(isLight?' is-light':'')+'" style="background:'+c+'"><span>'+c+'</span></div>').join('')+'</div><div class="dig-pal-type"><span class="dig-pal-type-lbl">'+typeLabel+'</span><div class="dig-pal-type-val"><strong>Aa</strong><span>'+fontName+'</span></div></div></div>';
- let colL='',colR=palCard;
+ let body='';
  if(key==='kidosense'){
   const intros=d.screens.slice(0,6);
-  const apps=d.screens.slice(6);
-  apps.forEach((sc,i)=>{ if(i%2===0) colL+=digCardHtml(sc); else colR+=digCardHtml(sc); });
-  const miniTitle=(lang==='en')?'ONBOARDING FLOW':'TANITIM EKRANLARI';
-  const miniCard='<div class="dig-bento-mini"><h3>'+miniTitle+'</h3><div class="dig-mini-grid">'+intros.map(sc=>'<img src="'+sc.img+'" alt="'+safeText(sc.alt||sc.label)+'" loading="lazy">').join('')+'</div></div>';
-  colR+=miniCard;
+  const tall=d.screens.slice(6,10);
+  const short=d.screens.slice(10);
+  const introTitle=(lang==='en')?'Onboarding':'Tanıtım Ekranları';
+  const appTitle=(lang==='en')?'App Screens':'Uygulama Ekranları';
+  body='<div class="dig-sec-head">'+introTitle+'</div><div class="dig-grid-3">'+intros.map(digCardHtml).join('')+'</div><div class="dig-sec-head">'+appTitle+'</div><div class="dig-grid-4">'+tall.map(digCardHtml).join('')+'</div><div class="dig-grid-bottom">'+short.map(digCardHtml).join('')+palCard+'</div>';
  } else {
-  d.screens.forEach((sc,i)=>{ if(i%2===0) colL+=digCardHtml(sc); else colR+=digCardHtml(sc); });
+  body='<div class="dig-grid-4">'+d.screens.map(digCardHtml).join('')+'</div><div class="dig-pal-wide">'+palCard+'</div>';
  }
- return '<div class="dig-hero"><div><div class="dig-brand"><div class="dig-logo">'+d.logo+'</div><h2>'+safeText(d.name)+'</h2></div><p class="dig-tagline">'+safeText(d.tagline)+'</p><div class="dig-tags">'+tags+'</div><div class="dig-feats">'+feats+'</div></div><div class="dig-phone-duo">'+digPhoneHtml(d.heroPhones[0],false)+digPhoneHtml(d.heroPhones[1],true)+'</div></div><div class="dig-bento"><div class="dig-bento-col">'+colL+'</div><div class="dig-bento-col">'+colR+'</div></div>';
+ return '<div class="dig-hero"><div><div class="dig-brand"><div class="dig-logo">'+d.logo+'</div><h2>'+safeText(d.name)+'</h2></div><p class="dig-tagline">'+safeText(d.tagline)+'</p><div class="dig-tags">'+tags+'</div><div class="dig-feats">'+feats+'</div></div><div class="dig-phone-duo">'+digPhoneHtml(d.heroPhones[0],false)+digPhoneHtml(d.heroPhones[1],true)+'</div></div>'+body;
 }
 window.setDigitalProj=function(key){
  digitalProj=key;
