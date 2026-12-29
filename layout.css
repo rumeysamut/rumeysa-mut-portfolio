@@ -234,6 +234,16 @@ html[data-theme=light] .gal-info-nav{border-top-color:rgba(82,11,33,.14)}
 
 /* Dijital Çalışmalar: MindFlow-stili mobil uygulama vitrini (KidoSense & Dream App) */
 .dig-wrap{max-width:1160px;margin:0 auto;padding-bottom:56px}
+.dig-banner{position:relative;width:100vw;max-width:none;margin:-92px 0 28px calc(50% - 50vw);min-height:clamp(360px,40vw,500px);padding:calc(var(--header-height,72px) + 120px) max(6vw,calc((100vw - 1180px)/2)) 44px;display:flex;align-items:flex-end;background:url(digital-assets/digital-banner.webp) center right/cover no-repeat;isolation:isolate;overflow:hidden}
+.dig-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,7,12,.92) 0%,rgba(26,7,12,.14) 24%,rgba(26,7,12,.12) 68%,rgba(26,7,12,.98) 100%),linear-gradient(90deg,rgba(26,7,12,.95) 0%,rgba(26,7,12,.72) 42%,rgba(26,7,12,.12) 78%,rgba(26,7,12,.04) 100%);pointer-events:none;z-index:1}
+html[data-theme=light] .dig-banner::before{background:linear-gradient(180deg,rgba(242,228,204,.94) 0%,rgba(242,228,204,.16) 24%,rgba(242,228,204,.14) 68%,rgba(242,228,204,.98) 100%),linear-gradient(90deg,rgba(242,228,204,.96) 0%,rgba(242,228,204,.78) 44%,rgba(242,228,204,.18) 78%,rgba(242,228,204,.06) 100%)}
+.dig-banner-copy{position:relative;z-index:2;max-width:520px}
+.dig-banner-copy small{display:block;font:normal 12px/1.2 Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#e5bf68;margin-bottom:14px}
+html[data-theme=light] .dig-banner-copy small{color:#783344}
+.dig-banner-copy h1{margin:0 0 14px;font:normal clamp(34px,4.4vw,56px)/1.06 Georgia,serif;color:#fff6ea}
+html[data-theme=light] .dig-banner-copy h1{color:#3b121b}
+.dig-banner-copy p{margin:0;font:normal 15.5px/1.6 Georgia,serif;color:rgba(244,232,214,.88);max-width:44ch}
+html[data-theme=light] .dig-banner-copy p{color:#52202d}
 .dig-switch{display:flex;justify-content:center;gap:14px;margin:18px 0 32px;flex-wrap:wrap}
 .dig-switch button{padding:11px 28px;border:1px solid rgba(255,244,220,.28);background:rgba(56,16,28,.35);color:#f4e6ce;font:normal 15px/1 Georgia,serif;border-radius:999px;cursor:pointer;transition:transform .2s,opacity .2s}
 html[data-theme=light] .dig-switch button{border-color:rgba(82,11,33,.26);background:rgba(82,11,33,.06);color:#4b1422}
