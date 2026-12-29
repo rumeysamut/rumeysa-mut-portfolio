@@ -1040,15 +1040,14 @@ window.setDigitalProj=function(key){
  digitalProj=key;
  const host=document.getElementById('digProjectHost');
  if(host)host.innerHTML=digProjectHtml(key);
- document.querySelectorAll('.dig-switch button').forEach(b=>b.classList.toggle('is-active',b.dataset.proj===key));
+ document.querySelectorAll('.dig-page .project-switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.proj===key?'true':'false'));
 };
 function digitalPageHtml(){
  const en=(typeof siteLang!=='undefined'&&siteLang==='en');
  const kicker=en?'DIGITAL WORKS':'DİJİTAL ÇALIŞMALAR';
  const h1=en?'Designing digital<br>experiences':'Arayüzle deneyim<br>tasarlamak';
  const sub=en?'Interactive products and design systems spanning UI/UX, mobile apps, and web design.':'UI/UX, mobil uygulama ve web tasarımı üzerine etkileşimli ürünler ve tasarım sistemleri.';
- const hero='<section class="dig-banner"><div class="dig-banner-copy"><small>'+kicker+'</small><h1>'+h1+'</h1><p>'+sub+'</p></div></section>';
- return hero+'<div class="dig-wrap"><div class="dig-switch" role="tablist" aria-label="Dijital projeler"><button type="button" data-proj="kidosense" class="'+(digitalProj==='kidosense'?'is-active':'')+'" onclick="setDigitalProj(\'kidosense\')">KidoSense</button><button type="button" data-proj="dreamapp" class="'+(digitalProj==='dreamapp'?'is-active':'')+'" onclick="setDigitalProj(\'dreamapp\')">Dream App</button></div><div id="digProjectHost">'+digProjectHtml(digitalProj)+'</div></div>';
+ return '<div class="workshop-wrap dig-page"><section class="workshop-intro dig-intro"><div><p class="ludi-kicker">'+kicker+'</p><h1>'+h1+'</h1><p>'+sub+'</p></div></section><nav class="project-switch" aria-label="Projeler"><button type="button" data-proj="kidosense" aria-pressed="'+(digitalProj==='kidosense'?'true':'false')+'" onclick="setDigitalProj(\'kidosense\')">KidoSense</button><button type="button" data-proj="dreamapp" aria-pressed="'+(digitalProj==='dreamapp'?'true':'false')+'" onclick="setDigitalProj(\'dreamapp\')">Dream App</button></nav><div class="dig-wrap"><div id="digProjectHost">'+digProjectHtml(digitalProj)+'</div></div></div>';
 }
 let lockUntil=0
 
@@ -1103,6 +1102,7 @@ const isArchCarousel=n===5
 const isOffice=n===4||id==='hakkimda'
 
 inside=!!html;closeMenu();clearFocus();document.body.classList.toggle('inside',inside);document.body.classList.toggle('works-view',id==='calismalar');document.body.classList.toggle('office-view',isOffice);document.body.classList.toggle('workshop-view',n===0||id==='ludiciv'||id==='kentopa');document.body.classList.toggle('archive-library',n===1||n===5||!!entry||!!archProj||id==='akademik-yayinlar'||id==='denemeler')
+document.body.classList.toggle('digital-view',id==='dijital')
 
 main.classList.remove('show');if(id==='calismalar')html+='<div class="office-preview" aria-hidden="true" inert>'+office()+'</div>';
 
