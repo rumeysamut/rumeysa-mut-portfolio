@@ -1022,7 +1022,7 @@ function digProjectHtml(key){
  const palette=(key==='kidosense')
   ?[['#F6EDE1',1],['#F7BE98',1],['#F4C430',1],['#7FB69E',0],['#B99371',0]]
   :[['#0C1A21',0],['#B29A6E',1],['#8D7C57',0],['#5B402F',0],['#2E2622',0]];
- const fontName=(key==='kidosense')?'Josefin Sans':'Cinzel · Serif';
+ const fontName=(key==='kidosense')?'Josefin Sans':'Giaza';
  const palTitle=(lang==='en')?'Colour Palette':'Renk Paleti';
  const typeLabel=(lang==='en')?'Typography':'Tipografi';
  const palCard='<div class="dig-bento-palette"><div class="dig-pal-head"><h3>'+palTitle+'</h3><span>'+safeText(d.name)+' · UI / UX</span></div><div class="dig-pal-bars">'+palette.map(([c,isLight])=>'<div class="dig-pal-bar'+(isLight?' is-light':'')+'" style="background:'+c+'"><span>'+c+'</span></div>').join('')+'</div><div class="dig-pal-type"><span class="dig-pal-type-lbl">'+typeLabel+'</span><div class="dig-pal-type-val"><strong>Aa</strong><span>'+fontName+'</span></div></div></div>';
