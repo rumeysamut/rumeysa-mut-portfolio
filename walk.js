@@ -816,14 +816,35 @@ function libraryArticle(a){
 
 }
 
-let galleryCat='guaj',gallerySel=0;
+let galleryCat='',gallerySel=0;
 const galleryCats=[['guaj','Guaj'],['akrilik','Akrilik'],['mimari','Mimari'],['dijital','Dijital'],['diger','Diğer']];
-function galFiltered(){
+function galFiltered(cat){
  const all=typeof galleryPosts!=='undefined'?galleryPosts:[];
- return galleryCat?all.filter(p=>p.category===galleryCat):all;
+ return cat?all.filter(p=>p.category===cat):all;
+}
+function galleryCardsHtml(cat){
+ const posts=galFiltered(cat);
+ if(!posts.length)return '<p class="gallery-empty">Bu kategoride henüz çalışma eklenmedi.</p>';
+ return posts.map(p=>{
+  const hasImg=p.images&&p.images.length>0,hasVid=p.videos&&p.videos.length>0;
+  const thumb=hasImg?'<img src="'+safeText(p.images[0])+'" alt="" loading="lazy">':(hasVid?'<video src="'+safeText(p.videos[0])+'#t=0.5" muted playsinline preload="metadata"></video>':'');
+  const total=(p.images?p.images.length:0)+(p.videos?p.videos.length:0);
+  const badge=hasVid?'<span class="ig-multi-badge">▶'+(total>1?' '+total:'')+'</span>':(total>1?'<span class="ig-multi-badge">❏ '+total+'</span>':'');
+  return '<a class="ig-card" href="#galeri-'+safeText(p.shortcode)+'">'+thumb+badge+'</a>';
+ }).join('');
+}
+window.setGalleryCat=function(cat){
+ galleryCat=(galleryCat===cat)?'':cat;
+ const grid=document.getElementById('igGrid');
+ if(grid)grid.innerHTML=galleryCardsHtml(galleryCat);
+ document.querySelectorAll('.gallery-cat-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.cat===galleryCat));
+};
+function galleryGridHtml(){
+ const tabs='<div class="gallery-cats" role="tablist" aria-label="Galeri kategorileri">'+galleryCats.map(([k,lbl])=>'<button type="button" class="gallery-cat-btn'+(galleryCat===k?' is-active':'')+'" data-cat="'+k+'" onclick="setGalleryCat(\''+k+'\')">'+lbl+'</button>').join('')+'</div>';
+ return tabs+'<div class="ig-grid" id="igGrid">'+galleryCardsHtml(galleryCat)+'</div>';
 }
 function galStageHtml(p){
- if(!p)return '<p class="gallery-empty">Bu kategoride henüz çalışma eklenmedi.</p>';
+ if(!p)return '<p class="gallery-empty">Çalışma bulunamadı.</p>';
  const imgs=p.images||[],vids=p.videos||[];
  const total=imgs.length+vids.length;
  const items=vids.map(src=>'<video src="'+safeText(src)+'" controls playsinline preload="metadata"></video>').concat(imgs.map(src=>'<img src="'+safeText(src)+'" alt="" loading="lazy">')).join('');
@@ -835,40 +856,25 @@ function galStageHtml(p){
  const cap=(mainText||tagText)?'<div class="gal-stage-caption">'+(mainText?'<p>'+safeText(mainText)+'</p>':'')+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'')+'</div>':'';
  return '<div class="gal-stage"><div class="gal-stage-media'+(total>1?' is-pair':'')+'">'+items+'</div></div>'+cap;
 }
-window.setGalleryCat=function(cat){
- galleryCat=cat;gallerySel=0;
- const host=document.getElementById('galShowcaseHost');
- if(host)host.innerHTML=galShowcaseInner();
- document.querySelectorAll('.gallery-cat-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.cat===galleryCat));
-};
 window.selectGalleryPost=function(idx){
  gallerySel=idx;
- const posts=galFiltered();
+ const posts=galFiltered(galleryCat);
  const stage=document.getElementById('galStageWrap');
  if(stage)stage.innerHTML=galStageHtml(posts[idx]);
  document.querySelectorAll('.gal-thumb').forEach((b,i)=>b.classList.toggle('is-active',i===idx));
 };
-function galShowcaseInner(){
- const posts=galFiltered();
- const catObj=galleryCats.find(c=>c[0]===galleryCat)||['','Galeri'];
- if(gallerySel>=posts.length)gallerySel=0;
- const thumbs=posts.map((p,i)=>{
-  const hasImg=p.images&&p.images.length>0,hasVid=p.videos&&p.videos.length>0;
-  const media=hasImg?'<img src="'+safeText(p.images[0])+'" alt="" loading="lazy">':(hasVid?'<video src="'+safeText(p.videos[0])+'#t=0.5" muted playsinline preload="metadata"></video>':'');
-  return '<button type="button" class="gal-thumb'+(i===gallerySel?' is-active':'')+'" onclick="selectGalleryPost('+i+')">'+media+'<span class="gal-thumb-check">✓</span>'+(hasVid?'<span class="gal-thumb-vid">▶</span>':'')+'</button>';
- }).join('');
- return '<div class="gal-showcase"><aside class="gal-sidebar"><div class="gal-side-head"><p class="gal-side-kicker">'+safeText(catObj[1])+'</p><h3 class="gal-side-title">'+posts.length+' Çalışma</h3></div><div class="gal-thumbs">'+thumbs+'</div></aside><div class="gal-stage-wrap" id="galStageWrap">'+galStageHtml(posts[gallerySel])+'</div></div>';
-}
-function galleryGridHtml(){
- const tabs='<div class="gal-header"><div class="gallery-cats" role="tablist" aria-label="Galeri kategorileri">'+galleryCats.map(([k,lbl])=>'<button type="button" class="gallery-cat-btn'+(galleryCat===k?' is-active':'')+'" data-cat="'+k+'" onclick="setGalleryCat(\''+k+'\')">'+lbl+'</button>').join('')+'</div></div>';
- return tabs+'<div id="galShowcaseHost">'+galShowcaseInner()+'</div>';
-}
 function galleryPostPage(p){
  if(p&&p.category)galleryCat=p.category;
- const posts=galFiltered();
+ const posts=galFiltered(galleryCat);
  const idx=posts.findIndex(x=>x.shortcode===p.shortcode);
  gallerySel=idx>=0?idx:0;
- return '<h1>Galeri</h1>'+galleryGridHtml();
+ const catObj=galleryCats.find(c=>c[0]===galleryCat)||['','Galeri'];
+ const thumbs=posts.map((item,i)=>{
+  const hasImg=item.images&&item.images.length>0,hasVid=item.videos&&item.videos.length>0;
+  const media=hasImg?'<img src="'+safeText(item.images[0])+'" alt="" loading="lazy">':(hasVid?'<video src="'+safeText(item.videos[0])+'#t=0.5" muted playsinline preload="metadata"></video>':'');
+  return '<button type="button" class="gal-thumb'+(i===gallerySel?' is-active':'')+'" onclick="selectGalleryPost('+i+')">'+media+'<span class="gal-thumb-check">✓</span>'+(hasVid?'<span class="gal-thumb-vid">▶</span>':'')+'</button>';
+ }).join('');
+ return link('galeri','← Galeriye dön')+'<div class="gal-showcase" style="margin-top:20px"><aside class="gal-sidebar"><div class="gal-side-head"><p class="gal-side-kicker">'+safeText(catObj[1])+'</p><h3 class="gal-side-title">'+posts.length+' Çalışma</h3></div><div class="gal-thumbs">'+thumbs+'</div></aside><div class="gal-stage-wrap" id="galStageWrap">'+galStageHtml(posts[gallerySel])+'</div></div>';
 }
 let digitalProj='kidosense';
 const digitalProjects={
