@@ -986,18 +986,18 @@ const digitalProjects={
    tags:['iOS & Android','UI / UX','Dark & Light Theme','Dream Analysis','Personal Archive'],
    feats:[['☾','Dream Journal'],['✧','Dream Analysis'],['◈','Notifications'],['▤','Personal Profile']],
    heroPhones:[
-    {img:'digital-assets/dream-app/ana sayfa dark.jpg',alt:'Dream App Home (Dark)'},
-    {img:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Dream App Home (Light)'}
+    {img:'digital-assets/dream-app/en-home-dark.jpg',alt:'Dream App Home (Dark)'},
+    {img:'digital-assets/dream-app/en-home-light.jpg',alt:'Dream App Home (Light)'}
    ],
    screens:[
-    {label:'01. Home · Dark',img:'digital-assets/dream-app/ana sayfa dark.jpg',alt:'Home Dark'},
-    {label:'02. Home · Light',img:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Home Light'},
-    {label:'03. Analysis · Dark',img:'digital-assets/dream-app/Analysis Dark.jpg',alt:'Analysis Dark'},
-    {label:'04. Analysis · Light',img:'digital-assets/dream-app/Analysis Light.jpg',alt:'Analysis Light'},
-    {label:'05. Notifications · Dark',img:'digital-assets/dream-app/Notifications Dark.jpg',alt:'Notifications Dark'},
-    {label:'06. Notifications · Light',img:'digital-assets/dream-app/Notifications Light.jpg',alt:'Notifications Light'},
-    {label:'07. Profile · Dark',img:'digital-assets/dream-app/profil dark.jpg',alt:'Profile Dark'},
-    {label:'08. Profile · Light',img:'digital-assets/dream-app/profil light.jpg',alt:'Profile Light'}
+    {label:'01. Home · Dark',img:'digital-assets/dream-app/en-home-dark.jpg',alt:'Home Dark'},
+    {label:'02. Home · Light',img:'digital-assets/dream-app/en-home-light.jpg',alt:'Home Light'},
+    {label:'03. Analysis · Dark',img:'digital-assets/dream-app/en-analysis-dark.jpg',alt:'Analysis Dark'},
+    {label:'04. Analysis · Light',img:'digital-assets/dream-app/en-analysis-light.jpg',alt:'Analysis Light'},
+    {label:'05. Notifications · Dark',img:'digital-assets/dream-app/en-notifications-dark.jpg',alt:'Notifications Dark'},
+    {label:'06. Notifications · Light',img:'digital-assets/dream-app/en-notifications-light.jpg',alt:'Notifications Light'},
+    {label:'07. Profile · Dark',img:'digital-assets/dream-app/en-profile-dark.jpg',alt:'Profile Dark'},
+    {label:'08. Profile · Light',img:'digital-assets/dream-app/en-profile-light.jpg',alt:'Profile Light'}
    ],
    dsTitle:'Design System',dsSub:'Consistent visual language across both dark and light themes.',
    swatches:['#38101C','#F0D091','#FFF4E3','#14080E']
