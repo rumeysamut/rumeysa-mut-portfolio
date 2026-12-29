@@ -1,7 +1,7 @@
 /* A painted square has five cuts on each axis. Only the connecting stems stretch.
    Keep the four corners and the small central leaves at the same scale. */
 (() => {
-  const selector = '.works-card,.archive-art,.archive-frame-inner,.painted-media,.ludi-board,.ludi-dialog,.ludi-step-art.is-map,.ig-card,.gallery-detail-media figure';
+  const selector = '.works-card,.archive-art,.archive-frame-inner,.painted-media,.ig-card,.gallery-detail-media figure';
   const root = document.documentElement;
   const main = document.querySelector('main');
   const paints = new Map();
@@ -111,7 +111,7 @@
   function repaint(){ for(const frame of active.keys()) draw(frame) }
   const size = new ResizeObserver(entries=>entries.forEach(entry=>draw(entry.target)));
   function attach(el) {
-    if (active.has(el)) return;
+    if (active.has(el) || el.closest('.archive-text,.workshop-wrap')) return;
     const layer = document.createElement('canvas');
     layer.className='paint-relief';
     layer.setAttribute('aria-hidden','true');
