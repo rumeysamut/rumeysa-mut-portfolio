@@ -897,19 +897,23 @@ const digitalProjects={
   tags:['iOS & Android','UI / UX','Görsel Günlük','Yapay Zekâ','Konsept'],
   feats:[['☾','Rüya Günlüğü'],['✧','İmge Haritası'],['◈','Duygu Tonu'],['▤','Kişisel Arşiv']],
   heroPhones:[
-   {kicker:'Yeni Kayıt',title:'Bu Gece Ne Gördün?',card:'Kısa not veya sesli kayıtla rüyandaki mekânı ve atmosferi yakala.',pill:'Rüya Ekle'},
-   {kicker:'Görsel Arşiv',title:'Tekrarlayan Mekânlar',card:'Deniz kıyısı, merdivenler ve gece ışıkları son 30 günde 6 kez belirdi.',pill:'Arşivi Aç'}
+   {imgDark:'digital-assets/dream-app/ana sayfa dark.jpg',imgLight:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Dream App Ana Sayfa'},
+   {imgDark:'digital-assets/dream-app/Analysis Dark.jpg',imgLight:'digital-assets/dream-app/Analysis Light.jpg',alt:'Dream App Analiz'}
   ],
   screens:[
-   {label:'01. Karşılama',kicker:'Dream App',title:'Rüyalarını Görsel Hafızaya Dönüştür',card:'Sakin, düşük ışıklı gece arayüzüyle uyanır uyanmaz hızlı kayıt.',pill:'Devam Et'},
-   {label:'02. Hızlı Kayıt',kicker:'Gece Notu',title:'Sesli veya Yazılı Anlat',card:'Mekân, renk paleti ve duygudurum etiketleriyle anında sınıflandırma.',pill:'Kaydet'},
-   {label:'03. İmge & Tema',kicker:'Örüntü Analizi',title:'Haftalık Rüya Haritası',card:'Rüyalardaki ortak semboller, mekânlar ve duygusal yoğunluk grafiği.',pill:'İncele'},
-   {label:'04. Kişisel Koleksiyon',kicker:'Arşiv',title:'Görsel Rüya Defteri',card:'Tarihe ve atmosfere göre filtrelenebilen kişisel illüstrasyon arşivi.',pill:'Koleksiyon'}
+   {label:'01. Ana Sayfa',imgDark:'digital-assets/dream-app/ana sayfa dark.jpg',imgLight:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Ana Sayfa'},
+   {label:'02. Analiz',imgDark:'digital-assets/dream-app/Analysis Dark.jpg',imgLight:'digital-assets/dream-app/Analysis Light.jpg',alt:'Analiz'},
+   {label:'03. Bildirimler',imgDark:'digital-assets/dream-app/Notifications Dark.jpg',imgLight:'digital-assets/dream-app/Notifications Light.jpg',alt:'Bildirimler'},
+   {label:'04. Profil',imgDark:'digital-assets/dream-app/profil dark.jpg',imgLight:'digital-assets/dream-app/profil light.jpg',alt:'Profil'}
   ],
   swatches:['#38101C','#F0D091','#FFF4E3','#14080E']
  }
 };
 function digPhoneHtml(sc,tilted){
+ if(sc.imgDark){
+  const alt=safeText(sc.alt||sc.label||'');
+  return '<div class="dig-phone has-shot'+(tilted?' is-tilted':'')+'"><img class="dig-phone-shot is-dark" src="'+encodeURI(sc.imgDark)+'" alt="'+alt+'" loading="lazy"><img class="dig-phone-shot is-light" src="'+encodeURI(sc.imgLight||sc.imgDark)+'" alt="'+alt+'" loading="lazy"></div>';
+ }
  return '<div class="dig-phone'+(tilted?' is-tilted':'')+'"><div class="dig-notch"></div><div class="dig-screen-ui"><div><div class="dig-ui-kicker">'+safeText(sc.kicker)+'</div><div class="dig-ui-title">'+safeText(sc.title)+'</div></div><div class="dig-ui-card">'+safeText(sc.card)+'</div><div class="dig-ui-pill">'+safeText(sc.pill)+'</div></div></div>';
 }
 function digProjectHtml(key){
