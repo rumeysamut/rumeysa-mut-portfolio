@@ -911,7 +911,7 @@ const digitalProjects={
    feats:[['✦','Duyusal Harita'],['◎','Keşif Görevleri'],['❖','AI Chat Bot'],['▲','Raporlar']],
    heroPhones:[
     {img:'digital-assets/kidosense/intro-01.jpg',alt:'KidoSense Tanıtım'},
-    {img:'digital-assets/kidosense/app-home-1.jpg',alt:'KidoSense Ana Sayfa'}
+    {img:'digital-assets/kidosense/app-home-2.jpg',alt:'KidoSense Ana Sayfa'}
    ],
    screens:[
     {label:'01. Tanıtım Ekranı 1',img:'digital-assets/kidosense/intro-01.jpg',alt:'Tanıtım Ekranı 1'},
@@ -920,10 +920,10 @@ const digitalProjects={
     {label:'04. Tanıtım Ekranı 4',img:'digital-assets/kidosense/intro-04.jpg',alt:'Tanıtım Ekranı 4'},
     {label:'05. Tanıtım Ekranı 5',img:'digital-assets/kidosense/intro-05.jpg',alt:'Tanıtım Ekranı 5'},
     {label:'06. Tanıtım Ekranı 6',img:'digital-assets/kidosense/intro-06.jpg',alt:'Tanıtım Ekranı 6'},
-    {label:'07. Profilim',img:'digital-assets/kidosense/app-profile-1.jpg',alt:'Profilim'},
-    {label:'08. Ana Sayfa',img:'digital-assets/kidosense/app-home-1.jpg',alt:'Ana Sayfa'},
-    {label:'09. Takvim',img:'digital-assets/kidosense/app-calendar-1.jpg',alt:'Takvim'},
-    {label:'10. Raporlar',img:'digital-assets/kidosense/app-reports-1.jpg',alt:'Raporlar'},
+    {label:'07. Profilim',img:'digital-assets/kidosense/app-profile-2.jpg',alt:'Profilim'},
+    {label:'08. Ana Sayfa',img:'digital-assets/kidosense/app-home-2.jpg',alt:'Ana Sayfa'},
+    {label:'09. Takvim',img:'digital-assets/kidosense/app-calendar-2.jpg',alt:'Takvim'},
+    {label:'10. Raporlar',img:'digital-assets/kidosense/app-reports-2.jpg',alt:'Raporlar'},
     {label:'11. AI Chat Bot',img:'digital-assets/kidosense/app-chat-1.jpg',alt:'AI Chat Bot'},
     {label:'12. Çocuk Düzenleme',img:'digital-assets/kidosense/app-child-1.jpg',alt:'Çocuk Düzenleme'}
    ],
@@ -937,7 +937,7 @@ const digitalProjects={
    feats:[['✦','Sensory Map'],['◎','Exploration Tasks'],['❖','AI Chat Bot'],['▲','Reports']],
    heroPhones:[
     {img:'digital-assets/kidosense/intro-09.jpg',alt:'KidoSense Onboarding'},
-    {img:'digital-assets/kidosense/app-home-2.jpg',alt:'KidoSense Home'}
+    {img:'digital-assets/kidosense/app-home-1.jpg',alt:'KidoSense Home'}
    ],
    screens:[
     {label:'01. Onboarding 1',img:'digital-assets/kidosense/intro-09.jpg',alt:'Onboarding 1'},
@@ -946,10 +946,10 @@ const digitalProjects={
     {label:'04. Onboarding 4',img:'digital-assets/kidosense/intro-07.jpg',alt:'Onboarding 4'},
     {label:'05. Onboarding 5',img:'digital-assets/kidosense/intro-10.jpg',alt:'Onboarding 5'},
     {label:'06. Onboarding 6',img:'digital-assets/kidosense/intro-11.jpg',alt:'Onboarding 6'},
-    {label:'07. My Profile',img:'digital-assets/kidosense/app-profile-2.jpg',alt:'My Profile'},
-    {label:'08. Home Dashboard',img:'digital-assets/kidosense/app-home-2.jpg',alt:'Home Dashboard'},
-    {label:'09. Calendar',img:'digital-assets/kidosense/app-calendar-2.jpg',alt:'Calendar'},
-    {label:'10. Reports',img:'digital-assets/kidosense/app-reports-2.jpg',alt:'Reports'},
+    {label:'07. My Profile',img:'digital-assets/kidosense/app-profile-1.jpg',alt:'My Profile'},
+    {label:'08. Home Dashboard',img:'digital-assets/kidosense/app-home-1.jpg',alt:'Home Dashboard'},
+    {label:'09. Calendar',img:'digital-assets/kidosense/app-calendar-1.jpg',alt:'Calendar'},
+    {label:'10. Reports',img:'digital-assets/kidosense/app-reports-1.jpg',alt:'Reports'},
     {label:'11. AI Chat Bot',img:'digital-assets/kidosense/app-chat-2.jpg',alt:'AI Chat Bot'},
     {label:'12. Edit Child',img:'digital-assets/kidosense/app-child-2.jpg',alt:'Edit Child'}
    ],
