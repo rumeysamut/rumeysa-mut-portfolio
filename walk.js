@@ -910,28 +910,28 @@ const digitalProjects={
    tags:['iOS & Android','UI / UX','Katılımcı Tasarım','Çocuk & Kent','Prototip'],
    feats:[['✦','Duyusal Harita'],['◎','Keşif Görevleri'],['❖','AI Chat Bot'],['▲','Raporlar']],
    heroPhones:[
-    {img:'digital-assets/kidosense/app-home-1.jpg',alt:'KidoSense Ana Sayfa'},
-    {img:'digital-assets/kidosense/app-chat-1.jpg',alt:'KidoSense AI Chat Bot'}
+    {img:'digital-assets/kidosense/intro-01.jpg',alt:'KidoSense Tanıtım'},
+    {img:'digital-assets/kidosense/app-home-1.jpg',alt:'KidoSense Ana Sayfa'}
    ],
    screens:[
-    {label:'01. Ana Sayfa',img:'digital-assets/kidosense/app-home-1.jpg',alt:'Ana Sayfa'},
-    {label:'02. AI Chat Bot',img:'digital-assets/kidosense/app-chat-1.jpg',alt:'AI Chat Bot'},
-    {label:'03. Takvim',img:'digital-assets/kidosense/app-calendar-1.jpg',alt:'Takvim'},
-    {label:'04. Raporlar',img:'digital-assets/kidosense/app-reports-1.jpg',alt:'Raporlar'},
-    {label:'05. Profilim',img:'digital-assets/kidosense/app-profile-1.jpg',alt:'Profilim'},
-    {label:'06. Çocuk Düzenleme',img:'digital-assets/kidosense/app-child-1.jpg',alt:'Çocuk Düzenleme'},
-    {label:'07. Tanıtım Ekranı 1',img:'digital-assets/kidosense/intro-01.jpg',alt:'Tanıtım Ekranı 1'},
-    {label:'08. Tanıtım Ekranı 2',img:'digital-assets/kidosense/intro-02.jpg',alt:'Tanıtım Ekranı 2'},
-    {label:'09. Tanıtım Ekranı 3',img:'digital-assets/kidosense/intro-03.jpg',alt:'Tanıtım Ekranı 3'},
-    {label:'10. Tanıtım Ekranı 4',img:'digital-assets/kidosense/intro-04.jpg',alt:'Tanıtım Ekranı 4'},
-    {label:'11. Tanıtım Ekranı 5',img:'digital-assets/kidosense/intro-05.jpg',alt:'Tanıtım Ekranı 5'},
-    {label:'12. Tanıtım Ekranı 6',img:'digital-assets/kidosense/intro-06.jpg',alt:'Tanıtım Ekranı 6'},
-    {label:'13. Tanıtım Ekranı 7',img:'digital-assets/kidosense/intro-07.jpg',alt:'Tanıtım Ekranı 7'},
-    {label:'14. Tanıtım Ekranı 8',img:'digital-assets/kidosense/intro-08.jpg',alt:'Tanıtım Ekranı 8'},
-    {label:'15. Tanıtım Ekranı 9',img:'digital-assets/kidosense/intro-09.jpg',alt:'Tanıtım Ekranı 9'},
-    {label:'16. Tanıtım Ekranı 10',img:'digital-assets/kidosense/intro-10.jpg',alt:'Tanıtım Ekranı 10'},
-    {label:'17. Tanıtım Ekranı 11',img:'digital-assets/kidosense/intro-11.jpg',alt:'Tanıtım Ekranı 11'},
-    {label:'18. Tanıtım Ekranı 12',img:'digital-assets/kidosense/intro-12.jpg',alt:'Tanıtım Ekranı 12'}
+    {label:'01. Tanıtım Ekranı 1',img:'digital-assets/kidosense/intro-01.jpg',alt:'Tanıtım Ekranı 1'},
+    {label:'02. Tanıtım Ekranı 2',img:'digital-assets/kidosense/intro-02.jpg',alt:'Tanıtım Ekranı 2'},
+    {label:'03. Tanıtım Ekranı 3',img:'digital-assets/kidosense/intro-03.jpg',alt:'Tanıtım Ekranı 3'},
+    {label:'04. Tanıtım Ekranı 4',img:'digital-assets/kidosense/intro-04.jpg',alt:'Tanıtım Ekranı 4'},
+    {label:'05. Tanıtım Ekranı 5',img:'digital-assets/kidosense/intro-05.jpg',alt:'Tanıtım Ekranı 5'},
+    {label:'06. Tanıtım Ekranı 6',img:'digital-assets/kidosense/intro-06.jpg',alt:'Tanıtım Ekranı 6'},
+    {label:'07. Tanıtım Ekranı 7',img:'digital-assets/kidosense/intro-07.jpg',alt:'Tanıtım Ekranı 7'},
+    {label:'08. Tanıtım Ekranı 8',img:'digital-assets/kidosense/intro-08.jpg',alt:'Tanıtım Ekranı 8'},
+    {label:'09. Tanıtım Ekranı 9',img:'digital-assets/kidosense/intro-09.jpg',alt:'Tanıtım Ekranı 9'},
+    {label:'10. Tanıtım Ekranı 10',img:'digital-assets/kidosense/intro-10.jpg',alt:'Tanıtım Ekranı 10'},
+    {label:'11. Tanıtım Ekranı 11',img:'digital-assets/kidosense/intro-11.jpg',alt:'Tanıtım Ekranı 11'},
+    {label:'12. Tanıtım Ekranı 12',img:'digital-assets/kidosense/intro-12.jpg',alt:'Tanıtım Ekranı 12'},
+    {label:'13. Profilim',img:'digital-assets/kidosense/app-profile-1.jpg',alt:'Profilim'},
+    {label:'14. Ana Sayfa',img:'digital-assets/kidosense/app-home-1.jpg',alt:'Ana Sayfa'},
+    {label:'15. Takvim',img:'digital-assets/kidosense/app-calendar-1.jpg',alt:'Takvim'},
+    {label:'16. Raporlar',img:'digital-assets/kidosense/app-reports-1.jpg',alt:'Raporlar'},
+    {label:'17. AI Chat Bot',img:'digital-assets/kidosense/app-chat-1.jpg',alt:'AI Chat Bot'},
+    {label:'18. Çocuk Düzenleme',img:'digital-assets/kidosense/app-child-1.jpg',alt:'Çocuk Düzenleme'}
    ],
    dsTitle:'Tasarım Sistemi',dsSub:'Akıcı ve tutarlı mobil deneyim için renk ve tipografi dili.',
    swatches:['#520B21','#E5BF68','#F2E4CC','#2B0D17']
@@ -942,15 +942,15 @@ const digitalProjects={
    tags:['iOS & Android','UI / UX','Participatory Design','Kids & City','Prototype'],
    feats:[['✦','Sensory Map'],['◎','Exploration Tasks'],['❖','AI Chat Bot'],['▲','Reports']],
    heroPhones:[
-    {img:'digital-assets/kidosense/app-home-2.jpg',alt:'KidoSense Home'},
-    {img:'digital-assets/kidosense/app-chat-2.jpg',alt:'KidoSense AI Chat Bot'}
+    {img:'digital-assets/kidosense/app-chat-2.jpg',alt:'KidoSense AI Chat Bot'},
+    {img:'digital-assets/kidosense/app-home-2.jpg',alt:'KidoSense Home'}
    ],
    screens:[
     {label:'01. Home Dashboard',img:'digital-assets/kidosense/app-home-2.jpg',alt:'Home Dashboard'},
-    {label:'02. AI Chat Bot',img:'digital-assets/kidosense/app-chat-2.jpg',alt:'AI Chat Bot'},
+    {label:'02. My Profile',img:'digital-assets/kidosense/app-profile-2.jpg',alt:'My Profile'},
     {label:'03. Calendar',img:'digital-assets/kidosense/app-calendar-2.jpg',alt:'Calendar'},
     {label:'04. Reports',img:'digital-assets/kidosense/app-reports-2.jpg',alt:'Reports'},
-    {label:'05. My Profile',img:'digital-assets/kidosense/app-profile-2.jpg',alt:'My Profile'},
+    {label:'05. AI Chat Bot',img:'digital-assets/kidosense/app-chat-2.jpg',alt:'AI Chat Bot'},
     {label:'06. Child Profile Edit',img:'digital-assets/kidosense/app-child-2.jpg',alt:'Child Profile Edit'}
    ],
    dsTitle:'Design System',dsSub:'Consistent color palette and typography for a seamless mobile experience.',
