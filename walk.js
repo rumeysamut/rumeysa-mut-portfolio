@@ -910,14 +910,22 @@ const digitalProjects={
    tags:['iOS & Android','UI / UX','Katılımcı Tasarım','Çocuk & Kent','Prototip'],
    feats:[['✦','Duyusal Harita'],['◎','Keşif Görevleri'],['❖','Ses & Çizim'],['▲','Gelişim Analizi']],
    heroPhones:[
-    {kicker:'Günaydın, Kaşif',title:'Mahalleni Keşfet',card:'Bugünkü Görev: Sokaktaki en sessiz ve en canlı noktayı işaretle.',pill:'Keşfe Başla'},
-    {kicker:'Duyusal Günlük',title:'Mekân Hissin Nasıl?',card:'Işık, ses, yeşil alan ve oyun alanı puanlarını haritaya ekle.',pill:'Haritaya Kaydet'}
+    {img:'digital-assets/kidosense/tr-01.jpg',alt:'KidoSense Ekran 1'},
+    {img:'digital-assets/kidosense/tr-02.jpg',alt:'KidoSense Ekran 2'}
    ],
    screens:[
-    {label:'01. Giriş Ekranı',kicker:'KidoSense',title:'Kenti Duyularınla Keşfet',card:'Çocuklar için güvenli, sade ve oyunlaştırılmış başlangıç akışı.',pill:'Başla'},
-    {label:'02. Keşif Haritası',kicker:'Mahalle Haritası',title:'Aktif Görev Noktaları',card:'Yakındaki park, geçit ve oyun alanlarında 4 yeni keşif noktası.',pill:'Nokta Seç'},
-    {label:'03. Duyusal Kayıt',kicker:'Gözlem Kartı',title:'Burada Ne Hissediyorsun?',card:'Renk, ses, kalabalık ve güvenlik ikonlarıyla anlık mekân notu.',pill:'Notu Ekle'},
-    {label:'04. Ortak Rapor',kicker:'Tasarım Çıktısı',title:'Çocukların Kent Haritası',card:'Toplanan gözlemler şehir plancıları için okunabilir ısı haritasına dönüşür.',pill:'Raporu Gör'}
+    {label:'01. Ekran',img:'digital-assets/kidosense/tr-01.jpg',alt:'KidoSense 1'},
+    {label:'02. Ekran',img:'digital-assets/kidosense/tr-02.jpg',alt:'KidoSense 2'},
+    {label:'03. Ekran',img:'digital-assets/kidosense/tr-03.jpg',alt:'KidoSense 3'},
+    {label:'04. Ekran',img:'digital-assets/kidosense/tr-04.jpg',alt:'KidoSense 4'},
+    {label:'05. Ekran',img:'digital-assets/kidosense/tr-05.jpg',alt:'KidoSense 5'},
+    {label:'06. Ekran',img:'digital-assets/kidosense/tr-06.jpg',alt:'KidoSense 6'},
+    {label:'07. Ekran',img:'digital-assets/kidosense/tr-07.jpg',alt:'KidoSense 7'},
+    {label:'08. Ekran',img:'digital-assets/kidosense/tr-08.jpg',alt:'KidoSense 8'},
+    {label:'09. Ekran',img:'digital-assets/kidosense/tr-09.jpg',alt:'KidoSense 9'},
+    {label:'10. Ekran',img:'digital-assets/kidosense/tr-10.jpg',alt:'KidoSense 10'},
+    {label:'11. Ekran',img:'digital-assets/kidosense/tr-11.jpg',alt:'KidoSense 11'},
+    {label:'12. Ekran',img:'digital-assets/kidosense/tr-12.jpg',alt:'KidoSense 12'}
    ],
    dsTitle:'Tasarım Sistemi',dsSub:'Akıcı ve tutarlı mobil deneyim için renk ve tipografi dili.',
    swatches:['#520B21','#E5BF68','#F2E4CC','#2B0D17']
@@ -928,14 +936,22 @@ const digitalProjects={
    tags:['iOS & Android','UI / UX','Participatory Design','Kids & City','Prototype'],
    feats:[['✦','Sensory Map'],['◎','Exploration Tasks'],['❖','Sound & Sketch'],['▲','Insight Analytics']],
    heroPhones:[
-    {kicker:'Good Morning, Explorer',title:'Explore Your Street',card:'Today’s Mission: Mark the calmest and liveliest spot on your block.',pill:'Start Mission'},
-    {kicker:'Sensory Journal',title:'How Does It Feel?',card:'Rate light, sound, greenery, and playfulness directly on the map.',pill:'Save to Map'}
+    {img:'digital-assets/kidosense/en-01.jpg',alt:'KidoSense Screen 1'},
+    {img:'digital-assets/kidosense/en-02.jpg',alt:'KidoSense Screen 2'}
    ],
    screens:[
-    {label:'01. Splash Screen',kicker:'KidoSense',title:'Sense the City',card:'A safe, clear, and playful onboarding flow designed for children.',pill:'Get Started'},
-    {label:'02. Discovery Map',kicker:'Neighborhood Map',title:'Active Mission Pins',card:'4 new sensory checkpoints across nearby parks, crossings, and plazas.',pill:'Select Pin'},
-    {label:'03. Sensory Log',kicker:'Observation Card',title:'What Do You Notice?',card:'Capture color, sound, crowding, and safety cues in one tap.',pill:'Add Note'},
-    {label:'04. Shared Report',kicker:'Planning Output',title:'Children’s City Map',card:'Collected observations become readable heatmaps for urban planners.',pill:'View Report'}
+    {label:'01. Screen',img:'digital-assets/kidosense/en-01.jpg',alt:'KidoSense 1'},
+    {label:'02. Screen',img:'digital-assets/kidosense/en-02.jpg',alt:'KidoSense 2'},
+    {label:'03. Screen',img:'digital-assets/kidosense/en-03.jpg',alt:'KidoSense 3'},
+    {label:'04. Screen',img:'digital-assets/kidosense/en-04.jpg',alt:'KidoSense 4'},
+    {label:'05. Screen',img:'digital-assets/kidosense/en-05.jpg',alt:'KidoSense 5'},
+    {label:'06. Screen',img:'digital-assets/kidosense/en-06.jpg',alt:'KidoSense 6'},
+    {label:'07. Screen',img:'digital-assets/kidosense/en-07.jpg',alt:'KidoSense 7'},
+    {label:'08. Screen',img:'digital-assets/kidosense/en-08.jpg',alt:'KidoSense 8'},
+    {label:'09. Screen',img:'digital-assets/kidosense/en-09.jpg',alt:'KidoSense 9'},
+    {label:'10. Screen',img:'digital-assets/kidosense/en-10.jpg',alt:'KidoSense 10'},
+    {label:'11. Screen',img:'digital-assets/kidosense/en-11.jpg',alt:'KidoSense 11'},
+    {label:'12. Screen',img:'digital-assets/kidosense/en-12.jpg',alt:'KidoSense 12'}
    ],
    dsTitle:'Design System',dsSub:'Consistent color palette and typography for a seamless mobile experience.',
    swatches:['#520B21','#E5BF68','#F2E4CC','#2B0D17']
