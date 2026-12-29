@@ -73,9 +73,6 @@ html[data-theme=light] #descentMedia video,html[data-theme=light] #descentMedia 
 html[data-theme=light] #descentLayer:not(.has-frame) #descentMedia video{opacity:0!important}
 html[data-theme=light] #descentLayer::before{opacity:.08!important;filter:none!important}
 html[data-theme=light] #descentLayer::after{background:rgba(245,227,197,.16)!important}
-/* Irregular horizontal ridges and tapered ends evoke a palette-knife stroke. */
-body :is(.office-cta,.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button,.library-switch a[aria-current],.library-switch a:hover){clip-path:polygon(2% 14%,5% 7%,18% 5%,27% 8%,44% 4%,58% 7%,73% 4%,90% 9%,97% 15%,100% 29%,97% 38%,100% 48%,97% 57%,99% 67%,96% 78%,92% 87%,75% 91%,58% 89%,40% 94%,22% 90%,7% 93%,2% 85%,0% 71%,2% 57%,0% 42%,2% 28%);border-radius:0!important;background:repeating-linear-gradient(178deg,#fff3 0 1px,transparent 1px 5px,#895c2644 6px,transparent 8px),linear-gradient(180deg,#fbe5be 0%,#bd9050 12%,#f0d0a1 20%,#ddba89 46%,#f8dfb8 75%,#9a6d35 96%)!important}
-html[data-theme=light] body :is(.office-cta,.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button,.library-switch a[aria-current],.library-switch a:hover){background:repeating-linear-gradient(178deg,#fff3 0 1px,transparent 1px 5px,#82451f4a 6px,transparent 8px),linear-gradient(180deg,#ffe6a9,#b47b28 13%,#efd18a 26%,#c9973d 58%,#f7db91 80%,#885517)!important;color:#520b21!important}
 /* Keep the artwork inside the decorative frame, with text clear of the border. */
 body main .works-card.in-relief{--art-inset:clamp(14px,2.8vw,22px);background-color:var(--portfolio-plum)!important}
 body main .works-card.in-relief .works-art{inset:var(--art-inset)!important}
