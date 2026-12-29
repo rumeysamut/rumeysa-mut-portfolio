@@ -951,19 +951,7 @@ const digitalProjects={
     {label:'03. Calendar',img:'digital-assets/kidosense/app-calendar-2.jpg',alt:'Calendar'},
     {label:'04. Reports',img:'digital-assets/kidosense/app-reports-2.jpg',alt:'Reports'},
     {label:'05. My Profile',img:'digital-assets/kidosense/app-profile-2.jpg',alt:'My Profile'},
-    {label:'06. Child Profile Edit',img:'digital-assets/kidosense/app-child-2.jpg',alt:'Child Profile Edit'},
-    {label:'07. Onboarding 1',img:'digital-assets/kidosense/intro-01.jpg',alt:'Onboarding 1'},
-    {label:'08. Onboarding 2',img:'digital-assets/kidosense/intro-02.jpg',alt:'Onboarding 2'},
-    {label:'09. Onboarding 3',img:'digital-assets/kidosense/intro-03.jpg',alt:'Onboarding 3'},
-    {label:'10. Onboarding 4',img:'digital-assets/kidosense/intro-04.jpg',alt:'Onboarding 4'},
-    {label:'11. Onboarding 5',img:'digital-assets/kidosense/intro-05.jpg',alt:'Onboarding 5'},
-    {label:'12. Onboarding 6',img:'digital-assets/kidosense/intro-06.jpg',alt:'Onboarding 6'},
-    {label:'13. Onboarding 7',img:'digital-assets/kidosense/intro-07.jpg',alt:'Onboarding 7'},
-    {label:'14. Onboarding 8',img:'digital-assets/kidosense/intro-08.jpg',alt:'Onboarding 8'},
-    {label:'15. Onboarding 9',img:'digital-assets/kidosense/intro-09.jpg',alt:'Onboarding 9'},
-    {label:'16. Onboarding 10',img:'digital-assets/kidosense/intro-10.jpg',alt:'Onboarding 10'},
-    {label:'17. Onboarding 11',img:'digital-assets/kidosense/intro-11.jpg',alt:'Onboarding 11'},
-    {label:'18. Onboarding 12',img:'digital-assets/kidosense/intro-12.jpg',alt:'Onboarding 12'}
+    {label:'06. Child Profile Edit',img:'digital-assets/kidosense/app-child-2.jpg',alt:'Child Profile Edit'}
    ],
    dsTitle:'Design System',dsSub:'Consistent color palette and typography for a seamless mobile experience.',
    swatches:['#520B21','#E5BF68','#F2E4CC','#2B0D17']
