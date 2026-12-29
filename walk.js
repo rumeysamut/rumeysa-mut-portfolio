@@ -1043,7 +1043,12 @@ window.setDigitalProj=function(key){
  document.querySelectorAll('.dig-switch button').forEach(b=>b.classList.toggle('is-active',b.dataset.proj===key));
 };
 function digitalPageHtml(){
- return '<div class="dig-wrap"><div class="dig-switch" role="tablist" aria-label="Dijital projeler"><button type="button" data-proj="kidosense" class="'+(digitalProj==='kidosense'?'is-active':'')+'" onclick="setDigitalProj(\'kidosense\')">KidoSense</button><button type="button" data-proj="dreamapp" class="'+(digitalProj==='dreamapp'?'is-active':'')+'" onclick="setDigitalProj(\'dreamapp\')">Dream App</button></div><div id="digProjectHost">'+digProjectHtml(digitalProj)+'</div></div>';
+ const en=(typeof siteLang!=='undefined'&&siteLang==='en');
+ const kicker=en?'DIGITAL WORKS':'DİJİTAL ÇALIŞMALAR';
+ const h1=en?'Designing digital<br>experiences':'Arayüzle deneyim<br>tasarlamak';
+ const sub=en?'Mobile app interfaces, interactive prototypes, and design systems.':'Mobil uygulama tasarımları, etkileşimli prototipler ve tasarım sistemleri.';
+ const hero='<section class="workshop-intro" style="background-image:url(digital-assets/digital-banner.webp)"><div class="workshop-intro-copy"><small>'+kicker+'</small><h1>'+h1+'</h1><p>'+sub+'</p></div></section>';
+ return hero+'<div class="dig-wrap"><div class="dig-switch" role="tablist" aria-label="Dijital projeler"><button type="button" data-proj="kidosense" class="'+(digitalProj==='kidosense'?'is-active':'')+'" onclick="setDigitalProj(\'kidosense\')">KidoSense</button><button type="button" data-proj="dreamapp" class="'+(digitalProj==='dreamapp'?'is-active':'')+'" onclick="setDigitalProj(\'dreamapp\')">Dream App</button></div><div id="digProjectHost">'+digProjectHtml(digitalProj)+'</div></div>';
 }
 let lockUntil=0
 
@@ -1068,11 +1073,12 @@ else if(entry)html=libraryArticle(entry)
 
 else if(id==='akademik-yayinlar'||id==='denemeler')html=libraryCategory(id)
 
+else if(n===3)html=digitalPageHtml()
+
 else if(n>=0){
 
 html=link('calismalar','Çalışmalar')+'<h1>'+names[n]+'</h1>'+(n===2?'':'<p>'+desc[n]+'</p>')
 if(n===2)html+=galleryGridHtml()
-else if(n===3)html+=digitalPageHtml()
 
 else html+='<div class="list">'+works.map(([slug,section,name,type,intro],i)=>n===section?'<a class="card" href="#'+slug+'">'+art(i)+'<small>'+type+'</small><h2>'+name+'</h2><p>'+intro+'</p><span class="more">İncele</span></a>':'').join('')+'</div>'
 
