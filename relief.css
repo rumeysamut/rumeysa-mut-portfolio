@@ -1,0 +1,97 @@
+/* The frame is a single low ridge of paint on the same surface as the wall. */
+body main .in-relief::before,
+body main .archive-art.in-relief::after{content:none!important;display:none!important}
+body main .paint-relief{
+  display:block;position:absolute;inset:0;width:100%;height:100%;z-index:7;
+  pointer-events:none;user-select:none;max-width:none;max-height:none;
+  filter:brightness(1.16) drop-shadow(0 .8px .65px rgba(10,0,3,.8))
+}
+html[data-theme=light] body main .paint-relief{
+  filter:drop-shadow(0 .85px .7px rgba(81,42,14,.62))
+}
+body main .works-card.in-relief .works-art,
+body main .works-card.in-relief::after,
+body main .archive-art.in-relief .antique-mat{inset:var(--reveal)}
+body main .works-card.in-relief .works-card-body{
+  left:var(--reveal);right:var(--reveal);bottom:var(--reveal)
+}
+body main :is(.painted-media,.ludi-board,.ludi-dialog){padding:clamp(17px,5.75vw,30px)}
+body main .kentopa-test-row .kentopa-gallery .painted-media{padding:6.25%}
+body main .archive-frame-inner{padding:6.35%;border-radius:4px}
+body main .ludi-step-art.is-map{
+  padding:clamp(14px,4.7vw,22px);isolation:isolate;border:0;box-sizing:border-box
+}
+body main .ludi-step-art.is-map img{border-radius:2px}
+body main .ludi-dialog .ludi-close{
+  top:calc(clamp(17px,5.75vw,30px) + 7px);
+  right:calc(clamp(17px,5.75vw,30px) + 7px);
+  z-index:8
+}
+body main .ludi-board span{
+  bottom:calc(clamp(17px,5.75vw,30px) + 7px);
+  right:calc(clamp(17px,5.75vw,30px) + 7px);
+  font-size:.875rem
+}
+body main .archive-frame-inner>img,body main .metametrik-cover>img{border-radius:2px}
+body main .archive-art.in-relief{background:var(--portfolio-wall) center/cover}
+@media (forced-colors:active){
+  .paint-relief{display:none!important}
+  .in-relief{outline:1px solid CanvasText}
+}
+/* One delicate ornament only: remove the previous thick background frames. */
+body :is(#siteMenu,.ludi-dialog,.works-card,.archive-art,.ludi-board,.painted-media,.archive-poster-frame,.archive-frame-inner)::before{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+body main :is(.works-card,.archive-art,.painted-media,.ludi-board,.ludi-dialog,.archive-poster-frame,.archive-frame-inner,.ludi-step-art.is-map){border:0!important;box-shadow:none!important;background-image:none!important}
+body main :is(.painted-media,.ludi-board,.ludi-dialog,.archive-frame-inner,.archive-poster-frame,.ludi-step-art.is-map){padding:3px!important}
+body main .kentopa-test-row .kentopa-gallery .painted-media{padding:3px!important}
+body main .works-card.in-relief .works-art,body main .works-card.in-relief::after,body main .archive-art.in-relief .antique-mat{inset:0!important}
+body main .works-card.in-relief .works-card-body{left:0;right:0;bottom:0}
+body main .paint-relief{filter:drop-shadow(0 1px 1px #23000b80)}
+html[data-theme=light] body main .paint-relief{filter:drop-shadow(0 1px 1px #73502d66)}
+/* Palette-knife strokes with ridges of paint and a slight raised edge. */
+body :is(.office-cta,.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button,.library-switch a[aria-current],.library-switch a:hover,.works-dock button,.archive-slide-controls button){background:repeating-linear-gradient(175deg,transparent 0 3px,#fff8 4px,transparent 6px 9px,#986b2a44 10px 11px),linear-gradient(170deg,#fff1d2,#c59143 34%,#f6d69a 55%,#a87531)!important;color:#360e19!important;border:0!important;border-radius:12% 4% 9% 3% / 18% 11% 19% 14%!important;box-shadow:inset 0 2px 2px #fff9,inset 0 -3px 4px #70411188,0 3px 7px #0006!important;text-shadow:none!important}
+body :is(.works-topbar-title,.ludi-section-head h2,.editorial-heading){display:inline-block;padding:.18em .5em .22em;background:repeating-linear-gradient(174deg,transparent 0 3px,#fff7 4px,transparent 6px 10px,#9a753d33 11px 12px),linear-gradient(170deg,#fff5df,#e3c696 42%,#faedd4 67%,#c9a56d)!important;color:#3b2013!important;text-shadow:none!important;border-radius:8% 3% 7% 3% / 14% 10% 16% 12%;box-shadow:inset 0 2px 2px #fff9,0 3px 7px #0004}
+html[data-theme=light] body :is(.works-topbar-title,.ludi-section-head h2,.editorial-heading){background:repeating-linear-gradient(174deg,transparent 0 3px,#d88e8955 4px,transparent 6px 10px,#35000a55 11px 12px),linear-gradient(170deg,#81323e,#591021 42%,#903e49 65%,#4a0b1c)!important;color:#fff4e3!important}
+body :is(.office-cta,.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button):hover{filter:brightness(1.12)}
+/* The descent footage is night-only; use the light wall in light mode. */
+html[data-theme=light] #descentLayer{background:#e0d1b8 var(--portfolio-wall) center/cover no-repeat!important}
+html[data-theme=light] #descentMedia{background:#e0d1b8 var(--portfolio-wall) center/cover no-repeat!important;filter:none!important}
+html[data-theme=light] #descentMedia video,html[data-theme=light] #descentMedia .scrub-frame{visibility:hidden!important;opacity:0!important}
+html[data-theme=light] #descentLayer::before{background:var(--portfolio-wall) center/cover no-repeat!important;filter:none!important;opacity:1!important}
+html[data-theme=light] #descentLayer::after{background:rgba(244,232,212,.12)!important}
+/* The ornament follows the outside edge, and text sits safely above it. */
+body main .works-card.in-relief .paint-relief{inset:0;width:100%;height:100%;z-index:5}
+body main .works-card.in-relief .works-art{inset:0!important}
+body main .works-card.in-relief .works-card-body{left:0;right:0;bottom:0;z-index:8;padding:18px clamp(36px,8%,52px) clamp(38px,9%,58px)}
+body main .works-card.in-relief .works-card-top{z-index:8}
+body main .works-card.in-relief img{inset:0!important;width:100%!important;height:100%!important;mask-image:none!important;-webkit-mask-image:none!important;border-radius:inherit}
+/* The banner image itself fades in and out, not an opaque duplicate behind it. */
+body .workshop-intro,body .library-hero{background:transparent!important}
+body .workshop-intro::before,body .library-hero::before,body .archive-hero::before{mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.2) 8%,rgba(0,0,0,.82) 23%,#000 38%,#000 65%,rgba(0,0,0,.55) 84%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.2) 8%,rgba(0,0,0,.82) 23%,#000 38%,#000 65%,rgba(0,0,0,.55) 84%,transparent 100%)!important}
+/* Preserve the underground video in light mode, with a warm light treatment. */
+html[data-theme=light] #descentMedia{background:#e8d8be center/cover no-repeat!important;filter:sepia(.38) brightness(1.5) contrast(.78) saturate(.8)!important}
+html[data-theme=light] #descentMedia video,html[data-theme=light] #descentMedia .scrub-frame{visibility:visible!important;opacity:1!important}
+html[data-theme=light] #descentLayer:not(.has-frame) #descentMedia video{opacity:0!important}
+html[data-theme=light] #descentLayer::before{opacity:.08!important;filter:none!important}
+html[data-theme=light] #descentLayer::after{background:rgba(245,227,197,.16)!important}
+/* Irregular horizontal ridges and tapered ends evoke a palette-knife stroke. */
+body :is(.office-cta,.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button,.library-switch a[aria-current],.library-switch a:hover){clip-path:polygon(2% 14%,5% 7%,18% 5%,27% 8%,44% 4%,58% 7%,73% 4%,90% 9%,97% 15%,100% 29%,97% 38%,100% 48%,97% 57%,99% 67%,96% 78%,92% 87%,75% 91%,58% 89%,40% 94%,22% 90%,7% 93%,2% 85%,0% 71%,2% 57%,0% 42%,2% 28%);border-radius:0!important;background:repeating-linear-gradient(178deg,#fff3 0 1px,transparent 1px 5px,#895c2644 6px,transparent 8px),linear-gradient(180deg,#fbe5be 0%,#bd9050 12%,#f0d0a1 20%,#ddba89 46%,#f8dfb8 75%,#9a6d35 96%)!important}
+html[data-theme=light] body :is(.office-cta,.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button,.library-switch a[aria-current],.library-switch a:hover){background:repeating-linear-gradient(178deg,#fff3 0 1px,transparent 1px 5px,#82451f4a 6px,transparent 8px),linear-gradient(180deg,#ffe6a9,#b47b28 13%,#efd18a 26%,#c9973d 58%,#f7db91 80%,#885517)!important;color:#520b21!important}
+/* Keep the artwork inside the decorative frame, with text clear of the border. */
+body main .works-card.in-relief{--art-inset:clamp(14px,2.8vw,22px);background-color:var(--portfolio-plum)!important}
+body main .works-card.in-relief .works-art{inset:var(--art-inset)!important}
+body main .works-card.in-relief img{inset:var(--art-inset)!important;width:calc(100% - 2 * var(--art-inset))!important;height:calc(100% - 2 * var(--art-inset))!important}
+body main .works-card.in-relief::after{inset:var(--art-inset)!important}
+body main .works-card.in-relief .works-card-body{left:var(--art-inset)!important;right:var(--art-inset)!important;bottom:var(--art-inset)!important;padding:14px 12px!important}
+body main .works-card.in-relief .works-art img{inset:0!important;width:100%!important;height:100%!important}
+html[data-theme=light] #descentMedia{filter:none!important}
+/* Raised paint strokes and warm, crinkled gold rather than striped rectangles. */
+body .works-topbar,html[data-theme=light] body .works-topbar{background:none!important;border:0!important;box-shadow:none!important;padding:4px 8px}
+/* Glossy impasto oil-paint smear plaques for headings and buttons */
+body :is(.gallery-cats,.library-switch,.project-switch){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body :is(.works-topbar-title,.ludi-section-head h2,.editorial-heading),html[data-theme=dark] body :is(.works-topbar-title,.ludi-section-head h2,.editorial-heading){clip-path:none!important;background:url(library-figures/smear-greige.png?v=5) center/100% 100% no-repeat!important;color:#3b121b!important;padding:.52em 1.55em .58em!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;filter:drop-shadow(0 8px 18px rgba(0,0,0,.42))}
+html[data-theme=light] body :is(.works-topbar-title,.ludi-section-head h2,.editorial-heading){clip-path:none!important;background:url(library-figures/smear-burgundy.png?v=5) center/100% 100% no-repeat!important;color:#fff6ea!important;padding:.52em 1.55em .58em!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;filter:drop-shadow(0 8px 16px rgba(56,10,22,.28))}
+html body :is(.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button,.library-switch a[aria-current],.library-switch a:hover,.gallery-cat-btn.is-active,.gallery-cat-btn:hover),html[data-theme=dark] body :is(.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button,.library-switch a[aria-current],.library-switch a:hover,.gallery-cat-btn.is-active,.gallery-cat-btn:hover){clip-path:none!important;background:url(library-figures/smear-greige.png?v=5) center/100% 100% no-repeat!important;color:#3b121b!important;padding:12px 28px!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;filter:drop-shadow(0 5px 12px rgba(0,0,0,.38))}
+html[data-theme=light] body :is(.office-cta-glass,.works-expand,.project-switch button,.ludi-tabs button,.library-switch a[aria-current],.library-switch a:hover,.gallery-cat-btn.is-active,.gallery-cat-btn:hover){clip-path:none!important;background:url(library-figures/smear-burgundy.png?v=5) center/100% 100% no-repeat!important;color:#fff6ea!important;padding:12px 28px!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;filter:drop-shadow(0 5px 12px rgba(56,10,22,.26))}
+html body :is(.works-dock button,.archive-slide-controls button),html[data-theme=dark] body :is(.works-dock button,.archive-slide-controls button),html[data-theme=light] body :is(.works-dock button,.archive-slide-controls button){width:46px!important;height:38px!important;clip-path:none!important;background:url(library-figures/smear-gold.png?v=2) center/100% 100% no-repeat!important;color:#3b121b!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+html body .office-cta,html[data-theme=dark] body .office-cta{clip-path:none!important;background:url(library-figures/smear-burgundy.png?v=5) center/100% 100% no-repeat!important;color:#fff6ea!important;padding:12px 28px!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;filter:drop-shadow(0 5px 12px rgba(0,0,0,.38))}
+html[data-theme=light] body .office-cta{clip-path:none!important;background:url(library-figures/smear-greige.png?v=5) center/100% 100% no-repeat!important;color:#3b121b!important;padding:12px 28px!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;filter:drop-shadow(0 5px 12px rgba(56,10,22,.26))}
