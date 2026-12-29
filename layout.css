@@ -155,6 +155,8 @@ body.workshop-view .workshop-intro::after{content:''!important;position:absolute
 html[data-theme=light] body.workshop-view .workshop-intro::after{background:linear-gradient(90deg,rgba(242,228,204,.74) 0%,rgba(242,228,204,.32) 44%,transparent 76%),linear-gradient(180deg,transparent 50%,rgba(242,228,204,.58) 100%)!important}
 body.workshop-view .workshop-intro>*{position:relative;z-index:1}
 body.workshop-view .workshop-intro h1{max-width:13ch!important}
+body.workshop-view .ludi-hero{background:transparent!important}
+body.workshop-view .ludi-hero::before,body.workshop-view .ludi-hero::after{background:none!important}
 
 /* Galeri: Instagram post grid ve detay sayfası */
 .gallery-cats{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;margin:18px 0 6px;border-radius:999px;background:rgba(56,16,28,.45);border:1px solid rgba(255,244,220,.32)}
