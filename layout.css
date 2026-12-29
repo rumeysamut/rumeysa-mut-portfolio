@@ -318,6 +318,16 @@ html[data-theme=light] .dig-pal-head span{color:#783344}
 .dig-pal-bars{display:flex;flex-direction:column;gap:8px}
 .dig-pal-bar{height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.12)}
 .dig-pal-bar span{font:normal 11.5px/1 monospace;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.dig-pal-bar.is-light span{color:#2b1512;text-shadow:none;font-weight:600}
+.dig-pal-type{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,244,220,.16);display:flex;align-items:center;justify-content:space-between}
+html[data-theme=light] .dig-pal-type{border-top-color:rgba(82,11,33,.15)}
+.dig-pal-type-lbl{font:normal 12px/1 Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:#e5bf68}
+html[data-theme=light] .dig-pal-type-lbl{color:#783344}
+.dig-pal-type-val{display:flex;align-items:baseline;gap:10px}
+.dig-pal-type-val strong{font:normal 24px/1 'Josefin Sans',Georgia,sans-serif;color:#fff6ea}
+html[data-theme=light] .dig-pal-type-val strong{color:#3b121b}
+.dig-pal-type-val span{font:normal 13px/1 Georgia,serif;color:rgba(244,232,214,.86)}
+html[data-theme=light] .dig-pal-type-val span{color:#52202d}
 .dig-bento-mini{padding:24px 22px;border-radius:28px;background:rgba(56,16,28,.48);border:1px solid rgba(255,244,220,.2);box-shadow:0 18px 40px rgba(0,0,0,.32)}
 html[data-theme=light] .dig-bento-mini{background:rgba(255,250,242,.82);border-color:rgba(82,11,33,.18);box-shadow:0 16px 36px rgba(56,16,28,.12)}
 .dig-bento-mini h3{margin:0 0 16px;text-align:center;font:normal 16px/1.2 Georgia,serif;letter-spacing:.12em;color:#fff6ea}

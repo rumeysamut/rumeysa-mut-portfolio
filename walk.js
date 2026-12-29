@@ -1019,9 +1019,13 @@ function digProjectHtml(key){
  const d=(digitalProjects[key]||digitalProjects.kidosense)[lang];
  const tags=d.tags.map(t=>'<span>'+safeText(t)+'</span>').join('');
  const feats=d.feats.map(([ico,lbl])=>'<div class="dig-feat"><div class="dig-feat-ico">'+ico+'</div><span>'+safeText(lbl)+'</span></div>').join('');
- const palette=(key==='kidosense')?['#F4A688','#F7C948','#76B59C','#E8D8C4','#4A2B29']:['#0E1C26','#C89B54','#8B7E66','#E8DEC8','#2B1B17'];
+ const palette=(key==='kidosense')
+  ?[['#F6EDE1',1],['#F7BE98',1],['#F4C430',1],['#7FB69E',0],['#B99371',0]]
+  :[['#0C1A21',0],['#B29A6E',1],['#8D7C57',0],['#5B402F',0],['#2E2622',0]];
+ const fontName=(key==='kidosense')?'Josefin Sans':'Cinzel · Serif';
  const palTitle=(lang==='en')?'Colour Palette':'Renk Paleti';
- const palCard='<div class="dig-bento-palette"><div class="dig-pal-head"><h3>'+palTitle+'</h3><span>'+safeText(d.name)+' · UI / UX</span></div><div class="dig-pal-bars">'+palette.map(c=>'<div class="dig-pal-bar" style="background:'+c+'"><span>'+c+'</span></div>').join('')+'</div></div>';
+ const typeLabel=(lang==='en')?'Typography':'Tipografi';
+ const palCard='<div class="dig-bento-palette"><div class="dig-pal-head"><h3>'+palTitle+'</h3><span>'+safeText(d.name)+' · UI / UX</span></div><div class="dig-pal-bars">'+palette.map(([c,isLight])=>'<div class="dig-pal-bar'+(isLight?' is-light':'')+'" style="background:'+c+'"><span>'+c+'</span></div>').join('')+'</div><div class="dig-pal-type"><span class="dig-pal-type-lbl">'+typeLabel+'</span><div class="dig-pal-type-val"><strong>Aa</strong><span>'+fontName+'</span></div></div></div>';
  let colL='',colR=palCard;
  if(key==='kidosense'){
   const intros=d.screens.slice(0,6);
