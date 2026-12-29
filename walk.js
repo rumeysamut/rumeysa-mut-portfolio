@@ -1047,7 +1047,7 @@ function digitalPageHtml(){
  const kicker=en?'DIGITAL WORKS':'DİJİTAL ÇALIŞMALAR';
  const h1=en?'Designing digital<br>experiences':'Arayüzle deneyim<br>tasarlamak';
  const sub=en?'Interactive products and design systems spanning UI/UX, mobile apps, and web design.':'UI/UX, mobil uygulama ve web tasarımı üzerine etkileşimli ürünler ve tasarım sistemleri.';
- const hero='<section class="workshop-intro" style="background-image:url(digital-assets/digital-banner.webp)"><div class="workshop-intro-copy"><small>'+kicker+'</small><h1>'+h1+'</h1><p>'+sub+'</p></div></section>';
+ const hero='<section class="dig-banner"><div class="dig-banner-copy"><small>'+kicker+'</small><h1>'+h1+'</h1><p>'+sub+'</p></div></section>';
  return hero+'<div class="dig-wrap"><div class="dig-switch" role="tablist" aria-label="Dijital projeler"><button type="button" data-proj="kidosense" class="'+(digitalProj==='kidosense'?'is-active':'')+'" onclick="setDigitalProj(\'kidosense\')">KidoSense</button><button type="button" data-proj="dreamapp" class="'+(digitalProj==='dreamapp'?'is-active':'')+'" onclick="setDigitalProj(\'dreamapp\')">Dream App</button></div><div id="digProjectHost">'+digProjectHtml(digitalProj)+'</div></div>';
 }
 let lockUntil=0
@@ -1716,7 +1716,7 @@ const worksCardsData=[
 
  {slug:'kutuphane',title:'Kütüphane',sub:'Akademik Yayınlar ve Denemeler',desc:'Kentsel mekân, mimarlık ve sanat üzerine akademik bildiriler ve müze notları.',cta:'Tüm yazıları gör',img:'library-hero.webp'},
 
- {slug:'dijital',title:'Dijital Çalışmalar',sub:'Etkileşimli Mekân Deneyimleri',desc:'UI/UX, mobil uygulama ve web tasarımı üzerine seçilmiş dijital ürünler ve prototipler.',cta:'Dijital çalışmaları gör',img:'view3.webp'},
+ {slug:'dijital',title:'Dijital Çalışmalar',sub:'UI/UX, Mobil ve Web Tasarım',desc:'UI/UX, mobil uygulama ve web tasarımı üzerine seçilmiş dijital ürünler ve prototipler.',cta:'Dijital çalışmaları gör',img:'digital-assets/digital-banner.webp'},
 
  {slug:'arsiv',title:'Arşiv',sub:'Süreç ve Kayıtlar',desc:'Geçmiş çalışmalar, notlar ve tasarım süreçleri.',cta:'Arşive göz at',img:'archive-hero.webp'}
 
