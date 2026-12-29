@@ -895,56 +895,105 @@ function galleryPostPage(p){
 let digitalProj='kidosense';
 const digitalProjects={
  kidosense:{
-  name:'KidoSense',
-  logo:'K',
-  tagline:'Çocukların kent ve mekân algısını oyunlaştırılmış duyusal görevlerle keşfeden etkileşimli mobil deneyim.',
-  tags:['iOS & Android','UI / UX','Katılımcı Tasarım','Çocuk & Kent','Prototip'],
-  feats:[['✦','Duyusal Harita'],['◎','Keşif Görevleri'],['❖','Ses & Çizim'],['▲','Gelişim Analizi']],
-  heroPhones:[
-   {kicker:'Günaydın, Kaşif',title:'Mahalleni Keşfet',card:'Bugünkü Görev: Sokaktaki en sessiz ve en canlı noktayı işaretle.',pill:'Keşfe Başla'},
-   {kicker:'Duyusal Günlük',title:'Mekân Hissin Nasıl?',card:'Işık, ses, yeşil alan ve oyun alanı puanlarını haritaya ekle.',pill:'Haritaya Kaydet'}
-  ],
-  screens:[
-   {label:'01. Giriş Ekranı',kicker:'KidoSense',title:'Kenti Duyularınla Keşfet',card:'Çocuklar için güvenli, sade ve oyunlaştırılmış başlangıç akışı.',pill:'Başla'},
-   {label:'02. Keşif Haritası',kicker:'Mahalle Haritası',title:'Aktif Görev Noktaları',card:'Yakındaki park, geçit ve oyun alanlarında 4 yeni keşif noktası.',pill:'Nokta Seç'},
-   {label:'03. Duyusal Kayıt',kicker:'Gözlem Kartı',title:'Burada Ne Hissediyorsun?',card:'Renk, ses, kalabalık ve güvenlik ikonlarıyla anlık mekân notu.',pill:'Notu Ekle'},
-   {label:'04. Ortak Rapor',kicker:'Tasarım Çıktısı',title:'Çocukların Kent Haritası',card:'Toplanan gözlemler şehir plancıları için okunabilir ısı haritasına dönüşür.',pill:'Raporu Gör'}
-  ],
-  swatches:['#520B21','#E5BF68','#F2E4CC','#2B0D17']
+  tr:{
+   name:'KidoSense',logo:'K',
+   tagline:'Çocukların kent ve mekân algısını oyunlaştırılmış duyusal görevlerle keşfeden etkileşimli mobil deneyim.',
+   tags:['iOS & Android','UI / UX','Katılımcı Tasarım','Çocuk & Kent','Prototip'],
+   feats:[['✦','Duyusal Harita'],['◎','Keşif Görevleri'],['❖','Ses & Çizim'],['▲','Gelişim Analizi']],
+   heroPhones:[
+    {kicker:'Günaydın, Kaşif',title:'Mahalleni Keşfet',card:'Bugünkü Görev: Sokaktaki en sessiz ve en canlı noktayı işaretle.',pill:'Keşfe Başla'},
+    {kicker:'Duyusal Günlük',title:'Mekân Hissin Nasıl?',card:'Işık, ses, yeşil alan ve oyun alanı puanlarını haritaya ekle.',pill:'Haritaya Kaydet'}
+   ],
+   screens:[
+    {label:'01. Giriş Ekranı',kicker:'KidoSense',title:'Kenti Duyularınla Keşfet',card:'Çocuklar için güvenli, sade ve oyunlaştırılmış başlangıç akışı.',pill:'Başla'},
+    {label:'02. Keşif Haritası',kicker:'Mahalle Haritası',title:'Aktif Görev Noktaları',card:'Yakındaki park, geçit ve oyun alanlarında 4 yeni keşif noktası.',pill:'Nokta Seç'},
+    {label:'03. Duyusal Kayıt',kicker:'Gözlem Kartı',title:'Burada Ne Hissediyorsun?',card:'Renk, ses, kalabalık ve güvenlik ikonlarıyla anlık mekân notu.',pill:'Notu Ekle'},
+    {label:'04. Ortak Rapor',kicker:'Tasarım Çıktısı',title:'Çocukların Kent Haritası',card:'Toplanan gözlemler şehir plancıları için okunabilir ısı haritasına dönüşür.',pill:'Raporu Gör'}
+   ],
+   dsTitle:'Tasarım Sistemi',dsSub:'Akıcı ve tutarlı mobil deneyim için renk ve tipografi dili.',
+   swatches:['#520B21','#E5BF68','#F2E4CC','#2B0D17']
+  },
+  en:{
+   name:'KidoSense',logo:'K',
+   tagline:'An interactive mobile experience where children explore urban space and sensory perception through playful missions.',
+   tags:['iOS & Android','UI / UX','Participatory Design','Kids & City','Prototype'],
+   feats:[['✦','Sensory Map'],['◎','Exploration Tasks'],['❖','Sound & Sketch'],['▲','Insight Analytics']],
+   heroPhones:[
+    {kicker:'Good Morning, Explorer',title:'Explore Your Street',card:'Today’s Mission: Mark the calmest and liveliest spot on your block.',pill:'Start Mission'},
+    {kicker:'Sensory Journal',title:'How Does It Feel?',card:'Rate light, sound, greenery, and playfulness directly on the map.',pill:'Save to Map'}
+   ],
+   screens:[
+    {label:'01. Splash Screen',kicker:'KidoSense',title:'Sense the City',card:'A safe, clear, and playful onboarding flow designed for children.',pill:'Get Started'},
+    {label:'02. Discovery Map',kicker:'Neighborhood Map',title:'Active Mission Pins',card:'4 new sensory checkpoints across nearby parks, crossings, and plazas.',pill:'Select Pin'},
+    {label:'03. Sensory Log',kicker:'Observation Card',title:'What Do You Notice?',card:'Capture color, sound, crowding, and safety cues in one tap.',pill:'Add Note'},
+    {label:'04. Shared Report',kicker:'Planning Output',title:'Children’s City Map',card:'Collected observations become readable heatmaps for urban planners.',pill:'View Report'}
+   ],
+   dsTitle:'Design System',dsSub:'Consistent color palette and typography for a seamless mobile experience.',
+   swatches:['#520B21','#E5BF68','#F2E4CC','#2B0D17']
+  }
  },
  dreamapp:{
-  name:'Dream App',
-  logo:'D',
-  tagline:'Rüyaları, görsel hafızayı ve mekânsal imgeleri kaydedip kişisel bir görsel arşive dönüştüren mobil uygulama.',
-  tags:['iOS & Android','UI / UX','Görsel Günlük','Yapay Zekâ','Konsept'],
-  feats:[['☾','Rüya Günlüğü'],['✧','İmge Haritası'],['◈','Duygu Tonu'],['▤','Kişisel Arşiv']],
-  heroPhones:[
-   {imgDark:'digital-assets/dream-app/ana sayfa dark.jpg',imgLight:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Dream App Ana Sayfa'},
-   {imgDark:'digital-assets/dream-app/Analysis Dark.jpg',imgLight:'digital-assets/dream-app/Analysis Light.jpg',alt:'Dream App Analiz'}
-  ],
-  screens:[
-   {label:'01. Ana Sayfa',imgDark:'digital-assets/dream-app/ana sayfa dark.jpg',imgLight:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Ana Sayfa'},
-   {label:'02. Analiz',imgDark:'digital-assets/dream-app/Analysis Dark.jpg',imgLight:'digital-assets/dream-app/Analysis Light.jpg',alt:'Analiz'},
-   {label:'03. Bildirimler',imgDark:'digital-assets/dream-app/Notifications Dark.jpg',imgLight:'digital-assets/dream-app/Notifications Light.jpg',alt:'Bildirimler'},
-   {label:'04. Profil',imgDark:'digital-assets/dream-app/profil dark.jpg',imgLight:'digital-assets/dream-app/profil light.jpg',alt:'Profil'}
-  ],
-  swatches:['#38101C','#F0D091','#FFF4E3','#14080E']
+  tr:{
+   name:'Dream App',logo:'D',
+   tagline:'Rüyaları, görsel hafızayı ve mekânsal imgeleri kaydedip analiz eden, hem karanlık hem aydınlık temalı mobil uygulama.',
+   tags:['iOS & Android','UI / UX','Dark & Light Tema','Rüya Analizi','Kişisel Arşiv'],
+   feats:[['☾','Rüya Günlüğü'],['✧','Rüya Analizi'],['◈','Bildirimler'],['▤','Kişisel Profil']],
+   heroPhones:[
+    {img:'digital-assets/dream-app/ana sayfa dark.jpg',alt:'Dream App Ana Sayfa (Dark)'},
+    {img:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Dream App Ana Sayfa (Light)'}
+   ],
+   screens:[
+    {label:'01. Ana Sayfa · Dark',img:'digital-assets/dream-app/ana sayfa dark.jpg',alt:'Ana Sayfa Dark'},
+    {label:'02. Ana Sayfa · Light',img:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Ana Sayfa Light'},
+    {label:'03. Analiz · Dark',img:'digital-assets/dream-app/Analysis Dark.jpg',alt:'Analiz Dark'},
+    {label:'04. Analiz · Light',img:'digital-assets/dream-app/Analysis Light.jpg',alt:'Analiz Light'},
+    {label:'05. Bildirimler · Dark',img:'digital-assets/dream-app/Notifications Dark.jpg',alt:'Bildirimler Dark'},
+    {label:'06. Bildirimler · Light',img:'digital-assets/dream-app/Notifications Light.jpg',alt:'Bildirimler Light'},
+    {label:'07. Profil · Dark',img:'digital-assets/dream-app/profil dark.jpg',alt:'Profil Dark'},
+    {label:'08. Profil · Light',img:'digital-assets/dream-app/profil light.jpg',alt:'Profil Light'}
+   ],
+   dsTitle:'Tasarım Sistemi',dsSub:'Hem karanlık hem aydınlık tema için tutarlı görsel dil.',
+   swatches:['#38101C','#F0D091','#FFF4E3','#14080E']
+  },
+  en:{
+   name:'Dream App',logo:'D',
+   tagline:'A dual-theme (Dark & Light) mobile app for recording dreams, analyzing recurring patterns, and building a personal archive.',
+   tags:['iOS & Android','UI / UX','Dark & Light Theme','Dream Analysis','Personal Archive'],
+   feats:[['☾','Dream Journal'],['✧','Dream Analysis'],['◈','Notifications'],['▤','Personal Profile']],
+   heroPhones:[
+    {img:'digital-assets/dream-app/ana sayfa dark.jpg',alt:'Dream App Home (Dark)'},
+    {img:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Dream App Home (Light)'}
+   ],
+   screens:[
+    {label:'01. Home · Dark',img:'digital-assets/dream-app/ana sayfa dark.jpg',alt:'Home Dark'},
+    {label:'02. Home · Light',img:'digital-assets/dream-app/ana sayfa light.jpg',alt:'Home Light'},
+    {label:'03. Analysis · Dark',img:'digital-assets/dream-app/Analysis Dark.jpg',alt:'Analysis Dark'},
+    {label:'04. Analysis · Light',img:'digital-assets/dream-app/Analysis Light.jpg',alt:'Analysis Light'},
+    {label:'05. Notifications · Dark',img:'digital-assets/dream-app/Notifications Dark.jpg',alt:'Notifications Dark'},
+    {label:'06. Notifications · Light',img:'digital-assets/dream-app/Notifications Light.jpg',alt:'Notifications Light'},
+    {label:'07. Profile · Dark',img:'digital-assets/dream-app/profil dark.jpg',alt:'Profile Dark'},
+    {label:'08. Profile · Light',img:'digital-assets/dream-app/profil light.jpg',alt:'Profile Light'}
+   ],
+   dsTitle:'Design System',dsSub:'Consistent visual language across both dark and light themes.',
+   swatches:['#38101C','#F0D091','#FFF4E3','#14080E']
+  }
  }
 };
 function digPhoneHtml(sc,tilted){
- if(sc.imgDark){
+ if(sc.img){
   const alt=safeText(sc.alt||sc.label||'');
-  return '<div class="dig-phone has-shot'+(tilted?' is-tilted':'')+'"><img class="dig-phone-shot is-dark" src="'+encodeURI(sc.imgDark)+'" alt="'+alt+'" loading="lazy"><img class="dig-phone-shot is-light" src="'+encodeURI(sc.imgLight||sc.imgDark)+'" alt="'+alt+'" loading="lazy"></div>';
+  return '<div class="dig-phone has-shot'+(tilted?' is-tilted':'')+'"><img class="dig-phone-shot" src="'+encodeURI(sc.img)+'" alt="'+alt+'" loading="lazy"></div>';
  }
  return '<div class="dig-phone'+(tilted?' is-tilted':'')+'"><div class="dig-notch"></div><div class="dig-screen-ui"><div><div class="dig-ui-kicker">'+safeText(sc.kicker)+'</div><div class="dig-ui-title">'+safeText(sc.title)+'</div></div><div class="dig-ui-card">'+safeText(sc.card)+'</div><div class="dig-ui-pill">'+safeText(sc.pill)+'</div></div></div>';
 }
 function digProjectHtml(key){
- const d=digitalProjects[key]||digitalProjects.kidosense;
+ const lang=(typeof siteLang!=='undefined'&&siteLang==='en')?'en':'tr';
+ const d=(digitalProjects[key]||digitalProjects.kidosense)[lang];
  const tags=d.tags.map(t=>'<span>'+safeText(t)+'</span>').join('');
  const feats=d.feats.map(([ico,lbl])=>'<div class="dig-feat"><div class="dig-feat-ico">'+ico+'</div><span>'+safeText(lbl)+'</span></div>').join('');
  const screens=d.screens.map(sc=>'<div class="dig-screen-col"><div class="dig-screen-label">'+safeText(sc.label)+'</div>'+digPhoneHtml(sc,false)+'</div>').join('');
  const swatches=d.swatches.map(c=>'<i style="background:'+c+'"></i>').join('');
- return '<div class="dig-hero"><div><div class="dig-brand"><div class="dig-logo">'+d.logo+'</div><h2>'+safeText(d.name)+'</h2></div><p class="dig-tagline">'+safeText(d.tagline)+'</p><div class="dig-tags">'+tags+'</div><div class="dig-feats">'+feats+'</div></div><div class="dig-phone-duo">'+digPhoneHtml(d.heroPhones[0],false)+digPhoneHtml(d.heroPhones[1],true)+'</div></div><div class="dig-screens">'+screens+'</div><div class="dig-ds"><div><h3>Tasarım Sistemi</h3><p>Akıcı ve tutarlı mobil deneyim için bileşen dili.</p></div><div class="dig-swatches">'+swatches+'</div><div class="dig-type"><strong>Aa</strong><span>Georgia · Serif</span></div><div class="dig-components"><span class="dig-ui-pill">Birincil Buton</span><span class="dig-ui-card">Kart Bileşeni</span><span class="dig-ui-card">Etiket</span></div></div>';
+ return '<div class="dig-hero"><div><div class="dig-brand"><div class="dig-logo">'+d.logo+'</div><h2>'+safeText(d.name)+'</h2></div><p class="dig-tagline">'+safeText(d.tagline)+'</p><div class="dig-tags">'+tags+'</div><div class="dig-feats">'+feats+'</div></div><div class="dig-phone-duo">'+digPhoneHtml(d.heroPhones[0],false)+digPhoneHtml(d.heroPhones[1],true)+'</div></div><div class="dig-screens">'+screens+'</div><div class="dig-ds"><div><h3>'+safeText(d.dsTitle)+'</h3><p>'+safeText(d.dsSub)+'</p></div><div class="dig-swatches">'+swatches+'</div><div class="dig-type"><strong>Aa</strong><span>Georgia · Serif</span></div></div>';
 }
 window.setDigitalProj=function(key){
  digitalProj=key;
