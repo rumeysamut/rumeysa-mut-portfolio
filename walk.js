@@ -910,8 +910,8 @@ const digitalProjects={
    tags:['iOS & Android','UI / UX','Katılımcı Tasarım','Çocuk & Kent','Prototip'],
    feats:[['✦','Duyusal Harita'],['◎','Keşif Görevleri'],['❖','AI Chat Bot'],['▲','Raporlar']],
    heroPhones:[
-    {img:'digital-assets/kidosense/intro-01.jpg',alt:'KidoSense Tanıtım'},
-    {img:'digital-assets/kidosense/app-home-2.jpg',alt:'KidoSense Ana Sayfa'}
+    {img:'digital-assets/kidosense/hero-home-tr-top.jpg',alt:'KidoSense Ana Sayfa Üst'},
+    {img:'digital-assets/kidosense/hero-home-tr-bottom.jpg',alt:'KidoSense Ana Sayfa Devamı'}
    ],
    screens:[
     {label:'01. Tanıtım Ekranı 1',img:'digital-assets/kidosense/intro-01.jpg',alt:'Tanıtım Ekranı 1'},
@@ -936,8 +936,8 @@ const digitalProjects={
    tags:['iOS & Android','UI / UX','Participatory Design','Kids & City','Prototype'],
    feats:[['✦','Sensory Map'],['◎','Exploration Tasks'],['❖','AI Chat Bot'],['▲','Reports']],
    heroPhones:[
-    {img:'digital-assets/kidosense/intro-09.jpg',alt:'KidoSense Onboarding'},
-    {img:'digital-assets/kidosense/app-home-1.jpg',alt:'KidoSense Home'}
+    {img:'digital-assets/kidosense/hero-home-en-top.jpg',alt:'KidoSense Home Top'},
+    {img:'digital-assets/kidosense/hero-home-en-bottom.jpg',alt:'KidoSense Home Continued'}
    ],
    screens:[
     {label:'01. Onboarding 1',img:'digital-assets/kidosense/intro-09.jpg',alt:'Onboarding 1'},
