@@ -146,15 +146,15 @@ body.inside .archive-slides{touch-action:pan-x pan-y pinch-zoom}
 body.inside header{background:rgba(34,11,20,.74)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border-bottom:1px solid rgba(255,244,218,.18)!important}
 html[data-theme=light] body.inside header{background:rgba(246,236,218,.82)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border-bottom:1px solid rgba(82,11,33,.18)!important}
 
-/* Atölye hero: Kütüphane ile aynı üst-alt gradyanlı tam genişlik ve alt-sol metin yerleşimi */
+/* Atölye hero (.workshop-intro): Kütüphane ile aynı üst-alt-sol gradyanlı tam genişlik ve alt-sol 2 satır başlık */
 body.workshop-view main{padding-top:0!important}
 body.workshop-view .workshop-nav{display:none!important}
-body.workshop-view .ludi-hero{position:relative!important;width:100vw!important;max-width:none!important;margin:0 0 28px calc(50% - 50vw)!important;min-height:clamp(360px,40vw,500px)!important;padding:calc(var(--header-height) + 120px) max(6vw,calc((100vw - 1180px)/2)) 44px!important;display:flex!important;align-items:flex-end!important;border:0!important;border-radius:0!important;isolation:isolate}
-body.workshop-view .ludi-hero::before{mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 66%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 66%,transparent 100%)!important}
-body.workshop-view .ludi-hero::after{content:''!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(14,5,9,.68) 0%,rgba(14,5,9,.32) 45%,transparent 76%),linear-gradient(180deg,transparent 50%,rgba(14,5,9,.55) 100%)!important}
-html[data-theme=light] body.workshop-view .ludi-hero::after{background:linear-gradient(90deg,rgba(242,228,204,.72) 0%,rgba(242,228,204,.3) 45%,transparent 76%),linear-gradient(180deg,transparent 50%,rgba(242,228,204,.55) 100%)!important}
-body.workshop-view .ludi-hero>*{position:relative;z-index:1}
-body.workshop-view .ludi-hero h1{max-width:13ch!important}
+body.workshop-view .workshop-intro{position:relative!important;width:100vw!important;max-width:none!important;margin:0 0 28px calc(50% - 50vw)!important;min-height:clamp(360px,40vw,500px)!important;padding:calc(var(--header-height) + 120px) max(6vw,calc((100vw - 1180px)/2)) 44px!important;display:flex!important;align-items:flex-end!important;border:0!important;border-radius:0!important;isolation:isolate;overflow:hidden}
+body.workshop-view .workshop-intro::before{mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 66%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 66%,transparent 100%)!important}
+body.workshop-view .workshop-intro::after{content:''!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(14,5,9,.72) 0%,rgba(14,5,9,.34) 44%,transparent 76%),linear-gradient(180deg,transparent 50%,rgba(14,5,9,.58) 100%)!important}
+html[data-theme=light] body.workshop-view .workshop-intro::after{background:linear-gradient(90deg,rgba(242,228,204,.74) 0%,rgba(242,228,204,.32) 44%,transparent 76%),linear-gradient(180deg,transparent 50%,rgba(242,228,204,.58) 100%)!important}
+body.workshop-view .workshop-intro>*{position:relative;z-index:1}
+body.workshop-view .workshop-intro h1{max-width:13ch!important}
 
 /* Galeri: Instagram post grid ve detay sayfası */
 .gallery-cats{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;margin:18px 0 6px;border-radius:999px;background:rgba(56,16,28,.45);border:1px solid rgba(255,244,220,.32)}
