@@ -1011,14 +1011,29 @@ function digPhoneHtml(sc,tilted){
  }
  return '<div class="dig-phone'+(tilted?' is-tilted':'')+'"><div class="dig-notch"></div><div class="dig-screen-ui"><div><div class="dig-ui-kicker">'+safeText(sc.kicker)+'</div><div class="dig-ui-title">'+safeText(sc.title)+'</div></div><div class="dig-ui-card">'+safeText(sc.card)+'</div><div class="dig-ui-pill">'+safeText(sc.pill)+'</div></div></div>';
 }
+function digCardHtml(sc){
+ return '<figure class="dig-bento-card"><figcaption class="dig-bento-cap">'+safeText(sc.label)+'</figcaption><div class="dig-bento-frame"><img src="'+sc.img+'" alt="'+safeText(sc.alt||sc.label)+'" loading="lazy"></div></figure>';
+}
 function digProjectHtml(key){
  const lang=(typeof siteLang!=='undefined'&&siteLang==='en')?'en':'tr';
  const d=(digitalProjects[key]||digitalProjects.kidosense)[lang];
  const tags=d.tags.map(t=>'<span>'+safeText(t)+'</span>').join('');
  const feats=d.feats.map(([ico,lbl])=>'<div class="dig-feat"><div class="dig-feat-ico">'+ico+'</div><span>'+safeText(lbl)+'</span></div>').join('');
- const screens=d.screens.map(sc=>'<div class="dig-screen-col"><div class="dig-screen-label">'+safeText(sc.label)+'</div>'+digPhoneHtml(sc,false)+'</div>').join('');
- const swatches=d.swatches.map(c=>'<i style="background:'+c+'"></i>').join('');
- return '<div class="dig-hero"><div><div class="dig-brand"><div class="dig-logo">'+d.logo+'</div><h2>'+safeText(d.name)+'</h2></div><p class="dig-tagline">'+safeText(d.tagline)+'</p><div class="dig-tags">'+tags+'</div><div class="dig-feats">'+feats+'</div></div><div class="dig-phone-duo">'+digPhoneHtml(d.heroPhones[0],false)+digPhoneHtml(d.heroPhones[1],true)+'</div></div><div class="dig-screens">'+screens+'</div><div class="dig-ds"><div><h3>'+safeText(d.dsTitle)+'</h3><p>'+safeText(d.dsSub)+'</p></div><div class="dig-swatches">'+swatches+'</div><div class="dig-type"><strong>Aa</strong><span>Georgia · Serif</span></div></div>';
+ const palette=(key==='kidosense')?['#F4A688','#F7C948','#76B59C','#E8D8C4','#4A2B29']:['#0E1C26','#C89B54','#8B7E66','#E8DEC8','#2B1B17'];
+ const palTitle=(lang==='en')?'Colour Palette':'Renk Paleti';
+ const palCard='<div class="dig-bento-palette"><div class="dig-pal-head"><h3>'+palTitle+'</h3><span>'+safeText(d.name)+' · UI / UX</span></div><div class="dig-pal-bars">'+palette.map(c=>'<div class="dig-pal-bar" style="background:'+c+'"><span>'+c+'</span></div>').join('')+'</div></div>';
+ let colL='',colR=palCard;
+ if(key==='kidosense'){
+  const intros=d.screens.slice(0,6);
+  const apps=d.screens.slice(6);
+  apps.forEach((sc,i)=>{ if(i%2===0) colL+=digCardHtml(sc); else colR+=digCardHtml(sc); });
+  const miniTitle=(lang==='en')?'ONBOARDING FLOW':'TANITIM EKRANLARI';
+  const miniCard='<div class="dig-bento-mini"><h3>'+miniTitle+'</h3><div class="dig-mini-grid">'+intros.map(sc=>'<img src="'+sc.img+'" alt="'+safeText(sc.alt||sc.label)+'" loading="lazy">').join('')+'</div></div>';
+  colR+=miniCard;
+ } else {
+  d.screens.forEach((sc,i)=>{ if(i%2===0) colL+=digCardHtml(sc); else colR+=digCardHtml(sc); });
+ }
+ return '<div class="dig-hero"><div><div class="dig-brand"><div class="dig-logo">'+d.logo+'</div><h2>'+safeText(d.name)+'</h2></div><p class="dig-tagline">'+safeText(d.tagline)+'</p><div class="dig-tags">'+tags+'</div><div class="dig-feats">'+feats+'</div></div><div class="dig-phone-duo">'+digPhoneHtml(d.heroPhones[0],false)+digPhoneHtml(d.heroPhones[1],true)+'</div></div><div class="dig-bento"><div class="dig-bento-col">'+colL+'</div><div class="dig-bento-col">'+colR+'</div></div>';
 }
 window.setDigitalProj=function(key){
  digitalProj=key;
