@@ -1020,22 +1020,19 @@ function digProjectHtml(key){
  const tags=d.tags.map(t=>'<span>'+safeText(t)+'</span>').join('');
  const feats=d.feats.map(([ico,lbl])=>'<div class="dig-feat"><div class="dig-feat-ico">'+ico+'</div><span>'+safeText(lbl)+'</span></div>').join('');
  const palette=(key==='kidosense')
-  ?[['#F6EDE1',1],['#F7BE98',1],['#F4C430',1],['#7FB69E',0],['#B99371',0]]
-  :[['#0C1A21',0],['#B29A6E',1],['#8D7C57',0],['#5B402F',0],['#2E2622',0]];
+  ?['#F6EDE1','#F7BE98','#F4C430','#7FB69E','#B99371']
+  :['#0C1A21','#B29A6E','#8D7C57','#5B402F','#2E2622'];
  const fontName=(key==='kidosense')?'Josefin Sans':'Giaza';
- const palTitle=(lang==='en')?'Colour Palette':'Renk Paleti';
- const typeLabel=(lang==='en')?'Typography':'Tipografi';
- const palCard='<div class="dig-bento-palette"><div class="dig-pal-head"><h3>'+palTitle+'</h3><span>'+safeText(d.name)+' · UI / UX</span></div><div class="dig-pal-bars">'+palette.map(([c,isLight])=>'<div class="dig-pal-bar'+(isLight?' is-light':'')+'" style="background:'+c+'"><span>'+c+'</span></div>').join('')+'</div><div class="dig-pal-type"><span class="dig-pal-type-lbl">'+typeLabel+'</span><div class="dig-pal-type-val"><strong>Aa</strong><span>'+fontName+'</span></div></div></div>';
+ const dsBar='<div class="dig-ds-bar"><div class="dig-ds-info"><h3>'+safeText(d.dsTitle)+'</h3><p>'+safeText(d.dsSub)+'</p></div><div class="dig-pal-squares">'+palette.map(c=>'<div class="dig-pal-sq"><i style="background:'+c+'"></i><span>'+c+'</span></div>').join('')+'</div><div class="dig-ds-type"><strong>Aa</strong><span>'+fontName+'</span></div></div>';
  let body='';
  if(key==='kidosense'){
   const intros=d.screens.slice(0,6);
-  const tall=d.screens.slice(6,10);
-  const short=d.screens.slice(10);
+  const [home,cal,rep,prof,chat,child]=d.screens.slice(6);
   const introTitle=(lang==='en')?'Onboarding':'Tanıtım Ekranları';
   const appTitle=(lang==='en')?'App Screens':'Uygulama Ekranları';
-  body='<div class="dig-sec-head">'+introTitle+'</div><div class="dig-grid-3">'+intros.map(digCardHtml).join('')+'</div><div class="dig-sec-head">'+appTitle+'</div><div class="dig-grid-4">'+tall.map(digCardHtml).join('')+'</div><div class="dig-grid-bottom">'+short.map(digCardHtml).join('')+palCard+'</div>';
+  body='<div class="dig-sec-head">'+introTitle+'</div><div class="dig-grid-3">'+intros.map(digCardHtml).join('')+'</div><div class="dig-sec-head">'+appTitle+'</div><div class="dig-grid-4"><div class="dig-col-stack">'+digCardHtml(home)+'</div><div class="dig-col-stack">'+digCardHtml(cal)+digCardHtml(chat)+'</div><div class="dig-col-stack">'+digCardHtml(rep)+digCardHtml(child)+'</div><div class="dig-col-stack">'+digCardHtml(prof)+'</div></div>'+dsBar;
  } else {
-  body='<div class="dig-grid-4">'+d.screens.map(digCardHtml).join('')+'</div><div class="dig-pal-wide">'+palCard+'</div>';
+  body='<div class="dig-grid-4">'+d.screens.map(digCardHtml).join('')+'</div>'+dsBar;
  }
  return '<div class="dig-hero"><div><div class="dig-brand"><div class="dig-logo">'+d.logo+'</div><h2>'+safeText(d.name)+'</h2></div><p class="dig-tagline">'+safeText(d.tagline)+'</p><div class="dig-tags">'+tags+'</div><div class="dig-feats">'+feats+'</div></div><div class="dig-phone-duo">'+digPhoneHtml(d.heroPhones[0],false)+digPhoneHtml(d.heroPhones[1],true)+'</div></div>'+body;
 }
