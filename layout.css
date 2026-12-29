@@ -146,6 +146,12 @@ body.inside .archive-slides{touch-action:pan-x pan-y pinch-zoom}
 body.inside header{background:rgba(34,11,20,.74)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border-bottom:1px solid rgba(255,244,218,.18)!important}
 html[data-theme=light] body.inside header{background:rgba(246,236,218,.82)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border-bottom:1px solid rgba(82,11,33,.18)!important}
 
+/* Atölye hero: Kütüphane ile aynı üst-alt gradyanlı tam genişlik ve alt-sol metin yerleşimi */
+body.workshop-view main{padding-top:0!important}
+body.workshop-view .workshop-nav{display:none!important}
+body.workshop-view .ludi-hero{position:relative!important;width:100vw!important;max-width:none!important;margin:0 0 28px calc(50% - 50vw)!important;min-height:clamp(360px,40vw,500px)!important;padding:calc(var(--header-height) + 120px) max(6vw,calc((100vw - 1180px)/2)) 44px!important;display:flex!important;align-items:flex-end!important;border:0!important;border-radius:0!important;isolation:isolate}
+body.workshop-view .ludi-hero::before{mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 66%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 66%,transparent 100%)!important}
+
 /* Galeri: Instagram post grid ve detay sayfası */
 .gallery-cats{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;margin:18px 0 6px;border-radius:999px;background:rgba(56,16,28,.45);border:1px solid rgba(255,244,220,.32)}
 .gallery-cat-btn{padding:8px 18px;border-radius:999px;border:1px solid transparent;background:transparent;color:#f4e6ce;font:normal 14px/1 Georgia,serif;letter-spacing:.02em;cursor:pointer;transition:background .22s,color .22s,border-color .22s}
