@@ -843,38 +843,54 @@ function galleryGridHtml(){
  const tabs='<div class="gallery-cats" role="tablist" aria-label="Galeri kategorileri">'+galleryCats.map(([k,lbl])=>'<button type="button" class="gallery-cat-btn'+(galleryCat===k?' is-active':'')+'" data-cat="'+k+'" onclick="setGalleryCat(\''+k+'\')">'+lbl+'</button>').join('')+'</div>';
  return tabs+'<div class="ig-grid" id="igGrid">'+galleryCardsHtml(galleryCat)+'</div>';
 }
-function galStageHtml(p){
- if(!p)return '<p class="gallery-empty">Çalışma bulunamadı.</p>';
- const imgs=p.images||[],vids=p.videos||[];
- const total=imgs.length+vids.length;
- const items=vids.map(src=>'<video src="'+safeText(src)+'" controls playsinline preload="metadata"></video>').concat(imgs.map(src=>'<img src="'+safeText(src)+'" alt="" loading="lazy">')).join('');
- const raw=(p.caption||'').replace(/^Photo by @artby_r\.mut on\s*/i,'').replace(/@artby_r\.mut/gi,'').trim();
- const lines=raw.split('\n'),mainLines=[],tagLines=[];
- for(const ln of lines){if(/^(\s*#\S+\s*)+$/.test(ln)||/^Tags:\s*$/i.test(ln))tagLines.push(ln);else mainLines.push(ln);}
- const mainText=mainLines.join('\n').trim();
- const tagText=tagLines.filter(l=>!/^Tags:\s*$/i.test(l)).join(' ').trim();
- const cap=(mainText||tagText)?'<div class="gal-stage-caption">'+(mainText?'<p>'+safeText(mainText)+'</p>':'')+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'')+'</div>':'';
- return '<div class="gal-stage"><div class="gal-stage-media'+(total>1?' is-pair':'')+'">'+items+'</div></div>'+cap;
+let galSlideList=[];
+function galRenderSlide(item){
+ if(!item)return '';
+ if(item.type==='vid')return '<video id="galActiveVideo" src="'+safeText(item.src)+(item.t?'#t='+item.t:'')+'" controls playsinline preload="metadata"></video>';
+ return '<img src="'+safeText(item.src)+'" alt="" loading="lazy">';
 }
-window.selectGalleryPost=function(idx){
- gallerySel=idx;
- const posts=galFiltered(galleryCat);
- const stage=document.getElementById('galStageWrap');
- if(stage)stage.innerHTML=galStageHtml(posts[idx]);
+window.selectGallerySlide=function(idx){
+ const item=galSlideList[idx];
+ if(!item)return;
+ const media=document.getElementById('galStageMedia');
+ const existingVid=document.getElementById('galActiveVideo');
+ if(item.type==='vid'&&existingVid&&existingVid.getAttribute('src').split('#')[0]===item.src){
+  try{existingVid.currentTime=item.t||0;}catch{}
+ }else if(media){
+  media.innerHTML=galRenderSlide(item);
+ }
  document.querySelectorAll('.gal-thumb').forEach((b,i)=>b.classList.toggle('is-active',i===idx));
 };
 function galleryPostPage(p){
  if(p&&p.category)galleryCat=p.category;
  const posts=galFiltered(galleryCat);
  const idx=posts.findIndex(x=>x.shortcode===p.shortcode);
- gallerySel=idx>=0?idx:0;
+ const prev=idx>0?posts[idx-1]:null,next=idx>=0&&idx<posts.length-1?posts[idx+1]:null;
  const catObj=galleryCats.find(c=>c[0]===galleryCat)||['','Galeri'];
- const thumbs=posts.map((item,i)=>{
-  const hasImg=item.images&&item.images.length>0,hasVid=item.videos&&item.videos.length>0;
-  const media=hasImg?'<img src="'+safeText(item.images[0])+'" alt="" loading="lazy">':(hasVid?'<video src="'+safeText(item.videos[0])+'#t=0.5" muted playsinline preload="metadata"></video>':'');
-  return '<button type="button" class="gal-thumb'+(i===gallerySel?' is-active':'')+'" onclick="selectGalleryPost('+i+')">'+media+'<span class="gal-thumb-check">✓</span>'+(hasVid?'<span class="gal-thumb-vid">▶</span>':'')+'</button>';
+ const imgs=p.images||[],vids=p.videos||[];
+ galSlideList=[];
+ for(const v of vids){
+  if(imgs.length===0&&vids.length===1){
+   galSlideList.push({type:'vid',src:v,t:1,label:'01'});
+   galSlideList.push({type:'vid',src:v,t:12,label:'02'});
+   galSlideList.push({type:'vid',src:v,t:30,label:'03'});
+  }else{
+   galSlideList.push({type:'vid',src:v,t:0.5,label:'Video'});
+  }
+ }
+ for(const im of imgs){galSlideList.push({type:'img',src:im});}
+ const thumbs=galSlideList.map((item,i)=>{
+  const m=item.type==='vid'?'<video src="'+safeText(item.src)+'#t='+(item.t||0.5)+'" muted playsinline preload="metadata"></video>':'<img src="'+safeText(item.src)+'" alt="" loading="lazy">';
+  return '<button type="button" class="gal-thumb'+(i===0?' is-active':'')+'" onclick="selectGallerySlide('+i+')">'+m+'<span class="gal-thumb-check">✓</span>'+(item.type==='vid'?'<span class="gal-thumb-vid">▶</span>':'')+'</button>';
  }).join('');
- return link('galeri','← Galeriye dön')+'<div class="gal-showcase" style="margin-top:20px"><aside class="gal-sidebar"><div class="gal-side-head"><p class="gal-side-kicker">'+safeText(catObj[1])+'</p><h3 class="gal-side-title">'+posts.length+' Çalışma</h3></div><div class="gal-thumbs">'+thumbs+'</div></aside><div class="gal-stage-wrap" id="galStageWrap">'+galStageHtml(posts[gallerySel])+'</div></div>';
+ const raw=(p.caption||'').replace(/^Photo by @artby_r\.mut on\s*/i,'').replace(/@artby_r\.mut/gi,'').trim();
+ const lines=raw.split('\n'),mainLines=[],tagLines=[];
+ for(const ln of lines){if(/^(\s*#\S+\s*)+$/.test(ln)||/^Tags:\s*$/i.test(ln))tagLines.push(ln);else mainLines.push(ln);}
+ const mainText=mainLines.join('\n').trim();
+ const tagText=tagLines.filter(l=>!/^Tags:\s*$/i.test(l)).join(' ').trim();
+ const infoBody=(mainText?'<p>'+safeText(mainText)+'</p>':'<p class="gal-info-empty">Bu çalışma için açıklama alanı.</p>')+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'');
+ const infoNav='<div class="gal-info-nav">'+(prev?'<a class="crumb" href="#galeri-'+safeText(prev.shortcode)+'">← Önceki</a>':'<span></span>')+(next?'<a class="crumb" href="#galeri-'+safeText(next.shortcode)+'">Sonraki →</a>':'<span></span>')+'</div>';
+ return link('galeri','← Galeriye dön')+'<div class="gal-showcase" style="margin-top:20px"><aside class="gal-sidebar"><div class="gal-side-head"><p class="gal-side-kicker">'+safeText(catObj[1])+'</p><h3 class="gal-side-title">'+galSlideList.length+' Kare</h3></div><div class="gal-thumbs">'+thumbs+'</div></aside><div class="gal-stage-wrap"><div class="gal-stage"><div class="gal-stage-media" id="galStageMedia">'+galRenderSlide(galSlideList[0])+'</div></div></div><div class="gal-info-pane"><div><p class="gal-side-kicker">'+safeText(catObj[1])+'</p><h3>Çalışma Notu</h3>'+infoBody+'</div>'+infoNav+'</div></div>';
 }
 let digitalProj='kidosense';
 const digitalProjects={
