@@ -254,7 +254,7 @@ html[data-theme=light] .dig-banner-copy p{color:#52202d}
 html[data-theme=light] .dig-switch button{border-color:rgba(82,11,33,.26);background:rgba(82,11,33,.06);color:#4b1422}
 .dig-switch button.is-active{border:0;border-radius:0;background:url(library-figures/smear-greige.png?v=5) center/100% 100% no-repeat;color:#3b121b;filter:drop-shadow(0 5px 12px rgba(0,0,0,.35))}
 html[data-theme=light] .dig-switch button.is-active{background:url(library-figures/smear-burgundy.png?v=5) center/100% 100% no-repeat;color:#fff6ea}
-.dig-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:18px 0 28px;border-radius:0;background:none;border:0;box-shadow:none}
+.dig-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:18px 0 84px;border-radius:0;background:none;border:0;box-shadow:none}
 html[data-theme=light] .dig-hero{background:none;border:0;box-shadow:none}
 .dig-brand{display:flex;align-items:center;gap:14px;margin-bottom:10px}
 .dig-logo{display:none}
