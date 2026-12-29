@@ -870,6 +870,65 @@ function galleryPostPage(p){
  gallerySel=idx>=0?idx:0;
  return '<h1>Galeri</h1>'+galleryGridHtml();
 }
+let digitalProj='kidosense';
+const digitalProjects={
+ kidosense:{
+  name:'KidoSense',
+  logo:'K',
+  tagline:'Çocukların kent ve mekân algısını oyunlaştırılmış duyusal görevlerle keşfeden etkileşimli mobil deneyim.',
+  tags:['iOS & Android','UI / UX','Katılımcı Tasarım','Çocuk & Kent','Prototip'],
+  feats:[['✦','Duyusal Harita'],['◎','Keşif Görevleri'],['❖','Ses & Çizim'],['▲','Gelişim Analizi']],
+  heroPhones:[
+   {kicker:'Günaydın, Kaşif',title:'Mahalleni Keşfet',card:'Bugünkü Görev: Sokaktaki en sessiz ve en canlı noktayı işaretle.',pill:'Keşfe Başla'},
+   {kicker:'Duyusal Günlük',title:'Mekân Hissin Nasıl?',card:'Işık, ses, yeşil alan ve oyun alanı puanlarını haritaya ekle.',pill:'Haritaya Kaydet'}
+  ],
+  screens:[
+   {label:'01. Giriş Ekranı',kicker:'KidoSense',title:'Kenti Duyularınla Keşfet',card:'Çocuklar için güvenli, sade ve oyunlaştırılmış başlangıç akışı.',pill:'Başla'},
+   {label:'02. Keşif Haritası',kicker:'Mahalle Haritası',title:'Aktif Görev Noktaları',card:'Yakındaki park, geçit ve oyun alanlarında 4 yeni keşif noktası.',pill:'Nokta Seç'},
+   {label:'03. Duyusal Kayıt',kicker:'Gözlem Kartı',title:'Burada Ne Hissediyorsun?',card:'Renk, ses, kalabalık ve güvenlik ikonlarıyla anlık mekân notu.',pill:'Notu Ekle'},
+   {label:'04. Ortak Rapor',kicker:'Tasarım Çıktısı',title:'Çocukların Kent Haritası',card:'Toplanan gözlemler şehir plancıları için okunabilir ısı haritasına dönüşür.',pill:'Raporu Gör'}
+  ],
+  swatches:['#520B21','#E5BF68','#F2E4CC','#2B0D17']
+ },
+ dreamapp:{
+  name:'Dream App',
+  logo:'D',
+  tagline:'Rüyaları, görsel hafızayı ve mekânsal imgeleri kaydedip kişisel bir görsel arşive dönüştüren mobil uygulama.',
+  tags:['iOS & Android','UI / UX','Görsel Günlük','Yapay Zekâ','Konsept'],
+  feats:[['☾','Rüya Günlüğü'],['✧','İmge Haritası'],['◈','Duygu Tonu'],['▤','Kişisel Arşiv']],
+  heroPhones:[
+   {kicker:'Yeni Kayıt',title:'Bu Gece Ne Gördün?',card:'Kısa not veya sesli kayıtla rüyandaki mekânı ve atmosferi yakala.',pill:'Rüya Ekle'},
+   {kicker:'Görsel Arşiv',title:'Tekrarlayan Mekânlar',card:'Deniz kıyısı, merdivenler ve gece ışıkları son 30 günde 6 kez belirdi.',pill:'Arşivi Aç'}
+  ],
+  screens:[
+   {label:'01. Karşılama',kicker:'Dream App',title:'Rüyalarını Görsel Hafızaya Dönüştür',card:'Sakin, düşük ışıklı gece arayüzüyle uyanır uyanmaz hızlı kayıt.',pill:'Devam Et'},
+   {label:'02. Hızlı Kayıt',kicker:'Gece Notu',title:'Sesli veya Yazılı Anlat',card:'Mekân, renk paleti ve duygudurum etiketleriyle anında sınıflandırma.',pill:'Kaydet'},
+   {label:'03. İmge & Tema',kicker:'Örüntü Analizi',title:'Haftalık Rüya Haritası',card:'Rüyalardaki ortak semboller, mekânlar ve duygusal yoğunluk grafiği.',pill:'İncele'},
+   {label:'04. Kişisel Koleksiyon',kicker:'Arşiv',title:'Görsel Rüya Defteri',card:'Tarihe ve atmosfere göre filtrelenebilen kişisel illüstrasyon arşivi.',pill:'Koleksiyon'}
+  ],
+  swatches:['#38101C','#F0D091','#FFF4E3','#14080E']
+ }
+};
+function digPhoneHtml(sc,tilted){
+ return '<div class="dig-phone'+(tilted?' is-tilted':'')+'"><div class="dig-notch"></div><div class="dig-screen-ui"><div><div class="dig-ui-kicker">'+safeText(sc.kicker)+'</div><div class="dig-ui-title">'+safeText(sc.title)+'</div></div><div class="dig-ui-card">'+safeText(sc.card)+'</div><div class="dig-ui-pill">'+safeText(sc.pill)+'</div></div></div>';
+}
+function digProjectHtml(key){
+ const d=digitalProjects[key]||digitalProjects.kidosense;
+ const tags=d.tags.map(t=>'<span>'+safeText(t)+'</span>').join('');
+ const feats=d.feats.map(([ico,lbl])=>'<div class="dig-feat"><div class="dig-feat-ico">'+ico+'</div><span>'+safeText(lbl)+'</span></div>').join('');
+ const screens=d.screens.map(sc=>'<div class="dig-screen-col"><div class="dig-screen-label">'+safeText(sc.label)+'</div>'+digPhoneHtml(sc,false)+'</div>').join('');
+ const swatches=d.swatches.map(c=>'<i style="background:'+c+'"></i>').join('');
+ return '<div class="dig-hero"><div><div class="dig-brand"><div class="dig-logo">'+d.logo+'</div><h2>'+safeText(d.name)+'</h2></div><p class="dig-tagline">'+safeText(d.tagline)+'</p><div class="dig-tags">'+tags+'</div><div class="dig-feats">'+feats+'</div></div><div class="dig-phone-duo">'+digPhoneHtml(d.heroPhones[0],false)+digPhoneHtml(d.heroPhones[1],true)+'</div></div><div class="dig-screens">'+screens+'</div><div class="dig-ds"><div><h3>Tasarım Sistemi</h3><p>Akıcı ve tutarlı mobil deneyim için bileşen dili.</p></div><div class="dig-swatches">'+swatches+'</div><div class="dig-type"><strong>Aa</strong><span>Georgia · Serif</span></div><div class="dig-components"><span class="dig-ui-pill">Birincil Buton</span><span class="dig-ui-card">Kart Bileşeni</span><span class="dig-ui-card">Etiket</span></div></div>';
+}
+window.setDigitalProj=function(key){
+ digitalProj=key;
+ const host=document.getElementById('digProjectHost');
+ if(host)host.innerHTML=digProjectHtml(key);
+ document.querySelectorAll('.dig-switch button').forEach(b=>b.classList.toggle('is-active',b.dataset.proj===key));
+};
+function digitalPageHtml(){
+ return '<div class="dig-wrap"><div class="dig-switch" role="tablist" aria-label="Dijital projeler"><button type="button" data-proj="kidosense" class="'+(digitalProj==='kidosense'?'is-active':'')+'" onclick="setDigitalProj(\'kidosense\')">KidoSense</button><button type="button" data-proj="dreamapp" class="'+(digitalProj==='dreamapp'?'is-active':'')+'" onclick="setDigitalProj(\'dreamapp\')">Dream App</button></div><div id="digProjectHost">'+digProjectHtml(digitalProj)+'</div></div>';
+}
 let lockUntil=0
 
 function page(){
@@ -897,6 +956,7 @@ else if(n>=0){
 
 html=link('calismalar','Çalışmalar')+'<h1>'+names[n]+'</h1>'+(n===2?'':'<p>'+desc[n]+'</p>')
 if(n===2)html+=galleryGridHtml()
+else if(n===3)html+=digitalPageHtml()
 
 else html+='<div class="list">'+works.map(([slug,section,name,type,intro],i)=>n===section?'<a class="card" href="#'+slug+'">'+art(i)+'<small>'+type+'</small><h2>'+name+'</h2><p>'+intro+'</p><span class="more">İncele</span></a>':'').join('')+'</div>'
 
