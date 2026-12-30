@@ -181,6 +181,11 @@ html[data-theme=light] .gal-listen-btn:hover{background:rgba(82,11,33,.16)}
 html[data-theme=light] .office-preview,html[data-theme=light] body.office-view .office-shell,html[data-theme=light] body.office-view main>section{background:rgba(246,236,218,.9)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;padding:32px 36px;box-shadow:0 18px 44px rgba(42,14,22,.16)}
 html[data-theme=light] :is(.office-preview,body.office-view) :is(h1,h2,h3,h4,p,li,dt,dd,small,span,a){color:#3b121b!important}
 html[data-theme=light] body:not(.inside) header{background:rgba(246,236,218,.2)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+.archive-text figcaption{font-size:.86rem!important;font-style:italic!important;opacity:.86}
+html[data-theme=light] .office-preview,html[data-theme=light] body.office-view .office-shell,html[data-theme=light] body.office-view main>section{background:rgba(246,236,218,.9)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;padding:32px 36px;box-shadow:0 18px 44px rgba(42,14,22,.16)}
+html[data-theme=light] :is(.office-preview,body.office-view) :is(h1,h2,h3,h4,p,li,dt,dd,small,span,a){color:#3b121b!important}
+html[data-theme=light] body:not(.inside) header{background:rgba(246,236,218,.2)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+.archive-text figcaption{font-size:.86rem!important;font-style:italic!important;opacity:.86}
 .gal-info,.gal-rail,.dig-grid-3{scrollbar-width:thin;scrollbar-color:rgba(229,191,104,.45) transparent}
 html[data-theme=light] .gal-info,html[data-theme=light] .gal-rail,html[data-theme=light] .dig-grid-3{scrollbar-color:rgba(82,11,33,.32) transparent}
 :is(.gal-info,.gal-rail,.dig-grid-3)::-webkit-scrollbar{width:5px;height:5px}
