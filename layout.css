@@ -188,13 +188,11 @@ html[data-theme=light] :is(.office-preview,body.office-view) :is(h1,h2,h3,h4,p,l
 html[data-theme=light] body:not(.inside) header{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important}
 html[data-theme=light] body:not(.inside) header::before{content:'';position:absolute;inset:0 0 -22px 0;background:linear-gradient(180deg,rgba(246,236,218,.32) 0%,rgba(246,236,218,.18) 58%,rgba(246,236,218,0) 100%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);pointer-events:none;z-index:-1}
 .archive-text figcaption{font-size:.86rem!important;font-style:italic!important;opacity:.86}
-.gal-info,.gal-rail,.gal-side,.dig-grid-3{scrollbar-width:thin;scrollbar-color:rgba(229,191,104,.45) transparent}
-html[data-theme=light] .gal-info,html[data-theme=light] .gal-rail,html[data-theme=light] .gal-side,html[data-theme=light] .dig-grid-3{scrollbar-color:rgba(82,11,33,.32) transparent}
-.gal-info::-webkit-scrollbar,.gal-rail::-webkit-scrollbar,.gal-side::-webkit-scrollbar,.dig-grid-3::-webkit-scrollbar{width:5px;height:5px}
-.gal-info::-webkit-scrollbar-track,.gal-rail::-webkit-scrollbar-track,.gal-side::-webkit-scrollbar-track,.dig-grid-3::-webkit-scrollbar-track{background:transparent}
-.gal-info::-webkit-scrollbar-thumb,.gal-rail::-webkit-scrollbar-thumb,.gal-side::-webkit-scrollbar-thumb,.dig-grid-3::-webkit-scrollbar-thumb{background:rgba(229,191,104,.45);border-radius:999px}
-html[data-theme=light] .gal-info::-webkit-scrollbar-thumb,html[data-theme=light] .gal-rail::-webkit-scrollbar-thumb,html[data-theme=light] .gal-side::-webkit-scrollbar-thumb,html[data-theme=light] .dig-grid-3::-webkit-scrollbar-thumb{background:rgba(82,11,33,.32)}
-.gal-info::-webkit-scrollbar-button,.gal-rail::-webkit-scrollbar-button,.gal-side::-webkit-scrollbar-button,.dig-grid-3::-webkit-scrollbar-button{display:none}
+.gal-info-pane::-webkit-scrollbar,.gal-sidebar::-webkit-scrollbar,.gal-thumbs::-webkit-scrollbar,.dig-grid-3::-webkit-scrollbar{width:5px;height:5px}
+.gal-info-pane::-webkit-scrollbar-track,.gal-sidebar::-webkit-scrollbar-track,.gal-thumbs::-webkit-scrollbar-track,.dig-grid-3::-webkit-scrollbar-track{background:transparent}
+.gal-info-pane::-webkit-scrollbar-thumb,.gal-sidebar::-webkit-scrollbar-thumb,.gal-thumbs::-webkit-scrollbar-thumb,.dig-grid-3::-webkit-scrollbar-thumb{background:rgba(229,191,104,.5);border-radius:999px}
+html[data-theme=light] .gal-info-pane::-webkit-scrollbar-thumb,html[data-theme=light] .gal-sidebar::-webkit-scrollbar-thumb,html[data-theme=light] .gal-thumbs::-webkit-scrollbar-thumb,html[data-theme=light] .dig-grid-3::-webkit-scrollbar-thumb{background:rgba(82,11,33,.36)}
+.gal-info-pane::-webkit-scrollbar-button,.gal-sidebar::-webkit-scrollbar-button,.gal-thumbs::-webkit-scrollbar-button,.dig-grid-3::-webkit-scrollbar-button{display:none;width:0;height:0}
 body.workshop-view .ludi-hero{background:transparent!important}
 body.workshop-view .ludi-hero::before,body.workshop-view .ludi-hero::after{background:none!important}
 .archive-text .painted-media,.workshop-wrap .painted-media,.workshop-wrap .ludi-board,.workshop-wrap .ludi-step-art.is-map{padding:0!important;border:0!important;background:transparent!important}
