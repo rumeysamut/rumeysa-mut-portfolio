@@ -1730,11 +1730,11 @@ const worksCardsData=[
 
  {slug:'atolye',title:'Atölye',sub:'Oyunlar ve Katılımcı Tasarım',desc:'Kent üzerine birlikte düşünmek için tasarladığım oyunlar ve katıldığım atölyeler.',cta:'Atölyeleri incele',img:'workshop-assets/workshop-cover.webp'},
 
- {slug:'galeri',title:'Galeri',sub:'Işık ve Perspektif Kadrajları',desc:'Kış sokağında ışık ve perspektif üzerine üç kadraj.',cta:'Galeriyi gör',img:'gallery-assets/gallery-banner.webp'},
+ {slug:'galeri',title:'Galeri',sub:'Boya, Çizgi ve Görsel Çalışmalar',desc:'Guaj, akrilik, mimari ve dijital mecralardan seçilmiş görsel çalışmalar.',cta:'Galeriyi gör',img:'gallery-assets/gallery-banner.webp',imgLight:'gallery-assets/gallery-banner-light.webp'},
 
  {slug:'kutuphane',title:'Kütüphane',sub:'Akademik Yayınlar ve Denemeler',desc:'Kentsel mekân, mimarlık ve sanat üzerine akademik bildiriler ve müze notları.',cta:'Tüm yazıları gör',img:'library-hero.webp'},
 
- {slug:'dijital',title:'Dijital Çalışmalar',sub:'UI/UX, Mobil ve Web Tasarım',desc:'UI/UX, mobil uygulama ve web tasarımı üzerine seçilmiş dijital ürünler ve prototipler.',cta:'Dijital çalışmaları gör',img:'digital-assets/digital-banner.webp'},
+ {slug:'dijital',title:'Dijital Çalışmalar',sub:'UI/UX, Mobil ve Web Tasarım',desc:'UI/UX, mobil uygulama ve web tasarımı üzerine seçilmiş dijital ürünler ve prototipler.',cta:'Dijital çalışmaları gör',img:'digital-assets/digital-banner.webp',imgLight:'digital-assets/digital-banner-light.webp'},
 
  {slug:'arsiv',title:'Arşiv',sub:'Süreç ve Kayıtlar',desc:'Geçmiş çalışmalar, notlar ve tasarım süreçleri.',cta:'Arşive göz at',img:'archive-hero.webp'}
 
@@ -1758,7 +1758,7 @@ function initWorksCarousel(){
 
  if(!stage||!dots)return
 
- stage.innerHTML=worksCardsData.map((item,i)=>'<div class="works-card" data-i="'+i+'"><div class="works-art painted-art"><img src="'+item.img+'" alt="'+item.title+'"></div><div class="works-card-body"><h2>'+item.title+'</h2><p>'+item.desc+'</p><div class="works-card-meta">'+item.sub+'</div></div></div>').join('')
+ stage.innerHTML=worksCardsData.map((item,i)=>'<div class="works-card" data-i="'+i+'"><div class="works-art painted-art"><img src="'+(document.documentElement.dataset.theme==='light'&&item.imgLight?item.imgLight:item.img)+'" data-dark-src="'+item.img+'" data-light-src="'+(item.imgLight||item.img)+'" alt="'+item.title+'"></div><div class="works-card-body"><h2>'+item.title+'</h2><p>'+item.desc+'</p><div class="works-card-meta">'+item.sub+'</div></div></div>').join('')
 
  dots.innerHTML=worksCardsData.map((_,i)=>'<button type="button" data-i="'+i+'" aria-label="'+worksCardsData[i].title+'"></button>').join('')
 
@@ -2218,3 +2218,5 @@ worksCardsData.forEach((item,i)=>{item.img=v==='light'&&lightWorksImages[item.sl
 
 ;(function(){function clean(node){if(node.nodeType===3){if(/[\u2013\u2014]/.test(node.nodeValue)&&!node.parentElement?.closest('script,style,svg'))node.nodeValue=node.nodeValue.replace(/[\u2013\u2014]/g,'-');return}if(node.nodeType===1&&!node.matches('script,style,svg'))for(const c of node.childNodes)clean(c)}clean(document.body);new MutationObserver(rs=>{for(const r of rs){if(r.type==='characterData')clean(r.target);else r.addedNodes.forEach(clean)}}).observe(document.body,{subtree:true,childList:true,characterData:true})})();
 
+
+new MutationObserver(()=>{const isL=document.documentElement.dataset.theme==='light';document.querySelectorAll('.works-art img[data-light-src]').forEach(im=>{const ns=isL?im.dataset.lightSrc:im.dataset.darkSrc;if(ns&&im.getAttribute('src')!==ns)im.setAttribute('src',ns);});}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
