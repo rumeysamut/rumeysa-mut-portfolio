@@ -75,23 +75,33 @@ const sfDecks={
  value:{tr:'Değer Kartları',en:'Value Cards',wide:false,cards:['sf-value-back.webp','sf-value-1.webp','sf-value-2.webp','sf-value-3.webp','sf-value-4.webp','sf-value-5.webp','sf-value-6.webp','sf-value-7.webp','sf-value-8.webp']},
  role:{tr:'Rol Kartları',en:'Role Cards',wide:false,cards:['sf-role-back.webp','sf-role-1.webp','sf-role-2.webp','sf-role-3.webp','sf-role-4.webp','sf-role-5.webp','sf-role-6.webp','sf-role-7.webp']}
 };
+const sfDeckIdx={tool:0,value:0,role:0};
 window.sfSelectCard=function(deckKey,idx){
  const deck=sfDecks[deckKey];if(!deck)return;
+ const n=deck.cards.length;
+ const ci=((idx%n)+n)%n;
+ sfDeckIdx[deckKey]=ci;
  const img=document.getElementById('sf-preview-'+deckKey);
- if(img)img.src='workshop-assets/street-fighters/'+deck.cards[idx];
- document.querySelectorAll('#sf-fan-'+deckKey+' .sf-fan-card').forEach((b,i)=>b.classList.toggle('is-active',i===idx));
+ if(img)img.src='workshop-assets/street-fighters/'+deck.cards[ci];
+ const cnt=document.getElementById('sf-count-'+deckKey);
+ if(cnt)cnt.textContent=(ci+1)+' / '+n;
+ document.querySelectorAll('#sf-fan-'+deckKey+' .sf-fan-card').forEach((b,i)=>b.classList.toggle('is-active',i===ci));
 };
+window.sfStepCard=function(deckKey,delta){sfSelectCard(deckKey,(sfDeckIdx[deckKey]||0)+delta);};
 function sfDeckHtml(key,en){
  const d=sfDecks[key];
  const n=d.cards.length;
+ sfDeckIdx[key]=0;
  const fan=d.cards.map((fn,i)=>{
   const pct=n>1?(i/(n-1)):0;
   const rot=(-14+pct*28).toFixed(1);
   const tx=((pct-0.5)*Math.min(220,n*28)).toFixed(1);
   const ty=(Math.abs(pct-0.5)*26).toFixed(1);
-  return '<button type="button" class="sf-fan-card'+(d.wide?' is-wide':'')+(i===1?' is-active':'')+'" style="--rot:'+rot+'deg;--tx:'+tx+'px;--ty:'+ty+'px;z-index:'+(i+1)+'" onclick="sfSelectCard(\''+key+'\','+i+')"><img src="workshop-assets/street-fighters/'+fn+'" alt="" loading="lazy"></button>';
+  return '<button type="button" class="sf-fan-card'+(d.wide?' is-wide':'')+(i===0?' is-active':'')+'" style="--rot:'+rot+'deg;--tx:'+tx+'px;--ty:'+ty+'px;z-index:'+(i+1)+'" onclick="sfSelectCard(\''+key+'\','+i+')"><img src="workshop-assets/street-fighters/'+fn+'" alt="" loading="lazy"></button>';
  }).join('');
- return '<section class="sf-section"><div class="ludi-section-head"><h2>'+(en?d.en:d.tr)+'</h2><span class="ludi-rule"></span></div><div class="sf-showcase'+(d.wide?' is-wide':'')+'"><div class="sf-fan" id="sf-fan-'+key+'">'+fan+'</div><div class="sf-preview'+(d.wide?' is-wide':'')+'"><img id="sf-preview-'+key+'" src="workshop-assets/street-fighters/'+d.cards[1]+'" alt="'+(en?d.en:d.tr)+'"></div></div></section>';
+ const prevL=en?'Previous card':'Önceki kart',nextL=en?'Next card':'Sonraki kart';
+ const nav='<div class="sf-deck-nav"><button type="button" aria-label="'+prevL+'" onclick="sfStepCard(\''+key+'\',-1)">‹</button><span id="sf-count-'+key+'">1 / '+n+'</span><button type="button" aria-label="'+nextL+'" onclick="sfStepCard(\''+key+'\',1)">›</button></div>';
+ return '<section class="sf-section"><div class="ludi-section-head"><h2>'+(en?d.en:d.tr)+'</h2><span class="ludi-rule"></span></div><div class="sf-showcase'+(d.wide?' is-wide':'')+'"><div class="sf-fan-wrap"><div class="sf-fan" id="sf-fan-'+key+'">'+fan+'</div>'+nav+'</div><div class="sf-preview'+(d.wide?' is-wide':'')+'"><img id="sf-preview-'+key+'" src="workshop-assets/street-fighters/'+d.cards[0]+'" alt="'+(en?d.en:d.tr)+'"></div></div></section>';
 }
 function streetFightersPanelHtml(){
  const en=(typeof siteLang!=='undefined'&&siteLang==='en');
@@ -357,7 +367,7 @@ dest?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').mat
 
 function office(){
 
-return '<div class="office-bg" aria-hidden="true"></div><div class="office-geo" aria-hidden="true"><div class="office-geo-v"></div><div class="office-geo-h"></div><div class="office-geo-ring"></div></div><div class="office-stage"><div class="office-center"><p class="office-kicker">Şehir Plancısı · İstanbul</p><h1>Rumeysa Mut</h1><p>Çocukların yaşadıkları mahalleye dair fikirlerini nasıl ifade ettiklerini ve oyunların bu fikirleri ortak bir plana dönüştürmeye nasıl yardımcı olabileceğini araştırıyorum.</p><div class="office-actions"><a class="office-cta" href="#calismalar">Çalışmalarımı incele</a><a class="office-cta-glass" href="mailto:'+email+'">'+email+'</a><a class="office-cta-glass" href="'+linkedin+'" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div><div class="office-foot"><div class="office-foot-col"><small>Eğitim</small><p>İstanbul Teknik Üniversitesi<br>Kentsel Tasarım · Tezli Yüksek Lisans</p><p style="margin-top:8px">Mimar Sinan Güzel Sanatlar Üniversitesi<br>Şehir ve Bölge Planlama · Lisans</p></div><div class="office-foot-col"><small>Araştırma Alanları</small><p>Katılımcı kentsel tasarım, çocukların kent deneyimi, iklim dirençliliği ve ciddi oyunlar.</p></div></div></div>'
+return '<div class="office-bg" aria-hidden="true"></div><div class="office-geo" aria-hidden="true"><div class="office-geo-v"></div><div class="office-geo-h"></div><div class="office-geo-ring"></div></div><div class="office-stage"><div class="office-center"><p class="office-kicker">Şehir Plancısı · İstanbul</p><h1>Rumeysa Mut</h1><p>Çocukların yaşadıkları mahalleye dair fikirlerini nasıl ifade ettiklerini ve oyunların bu fikirleri ortak bir plana dönüştürmeye nasıl yardımcı olabileceğini araştırıyorum.</p><div class="office-actions"><a class="office-cta" href="#calismalar">Çalışmalarımı incele</a><a class="office-cta-glass" href="mailto:'+email+'">'+email+'</a><a class="office-cta-glass" href="'+linkedin+'" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="office-cta-glass" href="assets/Rumeysa-Mut-CV.pdf" target="_blank" rel="noopener noreferrer">CV (PDF) ↗</a><a class="office-cta-glass" href="https://www.instagram.com/artby_r.mut/?hl=tr" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div><div class="office-foot"><div class="office-foot-col"><small>Eğitim</small><p>İstanbul Teknik Üniversitesi<br>Kentsel Tasarım · Tezli Yüksek Lisans</p><p style="margin-top:8px">Mimar Sinan Güzel Sanatlar Üniversitesi<br>Şehir ve Bölge Planlama · Lisans</p></div><div class="office-foot-col"><small>Araştırma Alanları</small><p>Katılımcı kentsel tasarım, çocukların kent deneyimi, iklim dirençliliği ve ciddi oyunlar.</p></div></div></div>'
 
 }
 
@@ -1217,7 +1227,7 @@ function digProjectHtml(key){
   ?['#F6EDE1','#F7BE98','#F4C430','#7FB69E','#B99371']
   :['#0C1A21','#B29A6E','#8D7C57','#5B402F','#2E2622'];
  const fontName=(key==='kidosense')?'Josefin Sans':'Giaza';
- const dsBar='<div class="dig-ds-bar"><div class="dig-ds-info"><h3>'+safeText(d.dsTitle)+'</h3><p>'+safeText(d.dsSub)+'</p></div><div class="dig-pal-squares">'+palette.map(c=>'<div class="dig-pal-sq"><i style="background:'+c+'"></i><span>'+c+'</span></div>').join('')+'</div><div class="dig-ds-type"><strong>Aa</strong><span>'+fontName+'</span></div></div>';
+ const dsBar='<div class="dig-ds-bar"><div class="dig-ds-info"><h3>'+safeText(d.dsTitle)+'</h3><p>'+safeText(d.dsSub)+'</p></div><div class="dig-pal-squares">'+palette.map(c=>'<div class="dig-pal-sq"><i style="background:'+c+'"></i><span>'+c+'</span></div>').join('')+'</div><div class="dig-ds-type"><strong'+(key==='kidosense'?' style="font-family:\'Josefin Sans\',sans-serif"':'')+'>Aa</strong><span>'+fontName+'</span></div></div>';
  let body='';
  if(key==='kidosense'){
   const intros=d.screens.slice(0,6);
@@ -2441,3 +2451,25 @@ worksCardsData.forEach((item,i)=>{item.img=v==='light'&&lightWorksImages[item.sl
 
 
 new MutationObserver(()=>{const isL=document.documentElement.dataset.theme==='light';document.querySelectorAll('.works-art img[data-light-src]').forEach(im=>{const ns=isL?im.dataset.lightSrc:im.dataset.darkSrc;if(ns&&im.getAttribute('src')!==ns)im.setAttribute('src',ns);});}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+(function initRmLightbox(){
+ if(document.getElementById('rmLightbox'))return;
+ const lb=document.createElement('div');
+ lb.id='rmLightbox';lb.className='rm-lightbox';lb.hidden=true;
+ lb.innerHTML='<button type="button" class="rm-lb-close" aria-label="Kapat">×</button><img id="rmLbImg" alt="">';
+ document.body.appendChild(lb);
+ const imgEl=lb.querySelector('#rmLbImg');
+ const close=()=>{lb.hidden=true;imgEl.removeAttribute('src');};
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('rm-lb-close'))close();});
+ document.addEventListener('keydown',e=>{
+  if(lb.hidden)return;
+  if(e.key==='Escape')close();
+ });
+ document.addEventListener('click',e=>{
+  const im=e.target.closest('.archive-slide-deck .archive-poster-frame img,.archive-poster-frame>img,.sf-preview img,.dig-bento-frame img,.kentopa-project .ludi-step-art img,.kentopa-hero-media img,.sf-photos img');
+  if(!im||!im.src)return;
+  imgEl.src=im.currentSrc||im.src;
+  imgEl.alt=im.alt||'';
+  lb.hidden=false;
+ });
+})();
