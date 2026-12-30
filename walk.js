@@ -906,7 +906,9 @@ function galleryPostPage(p){
   const lbl=isEn?'Listen to the song':'Şarkıyı dinle';
   listenHtml='<div class="gal-listen-row"><a class="gal-listen-btn" href="https://open.spotify.com/search/'+q+'" target="_blank" rel="noopener">♫ '+lbl+' · Spotify</a><a class="gal-listen-btn is-yt" href="https://music.youtube.com/search?q='+q+'" target="_blank" rel="noopener">▶ YouTube</a></div>';
  }
- const infoBody=(mainText?'<p>'+safeText(mainText)+'</p>':'<p class="gal-info-empty">'+emptyTxt+'</p>')+listenHtml+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'');
+ const noteRe=/^(Bu çalışma, melodilerin|This piece is a page from my gouache|Bu çizim, mekân ziyaretimde|This drawing is from my travel sketchbook|\* Şarkının orijinalinde|\* In the original song)/;
+ const bodyHtml=mainText?mainText.split(/\n\n+/).map(par=>{const t=par.trim();return noteRe.test(t)?'<p class="gal-note-italic">'+safeText(t)+'</p>':'<p>'+safeText(t)+'</p>';}).join(''):'<p class="gal-info-empty">'+emptyTxt+'</p>';
+ const infoBody=bodyHtml+listenHtml+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'');
  const infoNav='<div class="gal-info-nav">'+(prev?'<a class="crumb" href="#galeri-'+safeText(prev.shortcode)+'">'+(isEn?'← Previous':'← Önceki')+'</a>':'<span></span>')+(next?'<a class="crumb" href="#galeri-'+safeText(next.shortcode)+'">'+(isEn?'Next →':'Sonraki →')+'</a>':'<span></span>')+'</div>';
  return link('galeri',isEn?'← Back to Gallery':'← Galeriye dön')+'<div class="gal-showcase" style="margin-top:20px"><aside class="gal-sidebar"><div class="gal-side-head"><p class="gal-side-kicker">'+safeText(catLabel)+'</p></div><div class="gal-thumbs">'+thumbs+'</div></aside><div class="gal-stage-wrap"><div class="gal-stage"><div class="gal-stage-media" id="galStageMedia">'+galRenderSlide(galSlideList[0])+'</div></div></div><div class="gal-info-pane"><div><p class="gal-side-kicker">'+safeText(catLabel)+'</p><h3>'+(isEn?'Artwork Note':'Çalışma Notu')+'</h3>'+infoBody+'</div>'+infoNav+'</div></div>';
 }

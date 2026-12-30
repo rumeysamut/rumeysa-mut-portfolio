@@ -175,6 +175,7 @@ html[data-theme=light] .dig-site-link{color:#783344}
 .gal-listen-btn:hover{transform:translateY(-1px);background:rgba(229,191,104,.22)}
 html[data-theme=light] .gal-listen-btn{border-color:rgba(82,11,33,.28);background:rgba(82,11,33,.08);color:#520b21}
 html[data-theme=light] .gal-listen-btn:hover{background:rgba(82,11,33,.16)}
+.gal-note-italic{font-style:italic!important;opacity:.84;margin-top:12px!important}
 body.workshop-view .ludi-hero{background:transparent!important}
 body.workshop-view .ludi-hero::before,body.workshop-view .ludi-hero::after{background:none!important}
 .archive-text .painted-media,.workshop-wrap .painted-media,.workshop-wrap .ludi-board,.workshop-wrap .ludi-step-art.is-map{padding:0!important;border:0!important;background:transparent!important}
