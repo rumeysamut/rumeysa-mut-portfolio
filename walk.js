@@ -538,7 +538,7 @@ const archiveProjects=[
 
   coverEn:'archive-assets/buyukcekmece-01.webp',
 
-  slides:['archive-assets/buyukcekmece-01.webp','archive-assets/buyukcekmece-02.webp','archive-assets/buyukcekmece-03.webp','archive-assets/buyukcekmece-04.webp','archive-assets/buyukcekmece-05.webp','archive-assets/buyukcekmece-06.webp','archive-assets/buyukcekmece-07.webp','archive-assets/buyukcekmece-08.webp','archive-assets/buyukcekmece-09.webp','archive-assets/buyukcekmece-10.webp','archive-assets/buyukcekmece-11.webp','archive-assets/buyukcekmece-12.webp','archive-assets/buyukcekmece-13.webp','archive-assets/buyukcekmece-14.webp','archive-assets/buyukcekmece-15.webp'],
+  slides:['archive-assets/buyukcekmece-01.webp','archive-assets/buyukcekmece-02.webp','archive-assets/buyukcekmece-03.webp','archive-assets/buyukcekmece-04.webp','archive-assets/buyukcekmece-05.webp','archive-assets/buyukcekmece-06.webp','archive-assets/buyukcekmece-07.webp','archive-assets/buyukcekmece-08.webp','archive-assets/buyukcekmece-09.webp','archive-assets/buyukcekmece-10.webp','archive-assets/buyukcekmece-11.webp','archive-assets/buyukcekmece-12.webp','archive-assets/buyukcekmece-13.webp','archive-assets/buyukcekmece-14.webp','archive-assets/buyukcekmece-15.webp','archive-assets/buyukcekmece-16.webp'],
 
   bodyTr:[
 
