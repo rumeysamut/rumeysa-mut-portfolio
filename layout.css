@@ -196,6 +196,7 @@ html[data-theme=light] .gal-info-pane::-webkit-scrollbar-thumb,html[data-theme=l
 @keyframes streetHaloInner{0%{transform:scale(1);opacity:.48}100%{transform:scale(3);opacity:0}}
 @keyframes streetHaloOuter{0%{transform:scale(1.2);opacity:.34}100%{transform:scale(5);opacity:0}}
 .street-beacons{position:absolute;inset:0;pointer-events:none;z-index:8}
+body.inside .street-beacons,body.works-view .street-beacons,body.office-view .street-beacons{display:none!important}
 .street-beacon{position:absolute;transform:translate(-50%,-100%);margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 14px 4px;border:0;background:transparent;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .28s ease}
 .street-beacon.is-on{opacity:1;pointer-events:auto}
 .street-beacon .beacon-dot{position:relative;width:7px;height:7px;border-radius:999px;background:rgba(255,241,204,.74);box-shadow:0 0 8px rgba(229,191,104,.45);flex-shrink:0}

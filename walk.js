@@ -1261,7 +1261,7 @@ function updateBeacons(){
  ensureBeacons();
  const en=(typeof siteLang!=='undefined'&&siteLang==='en');
  const enNames=['Workshop','Library','Gallery','Digital Works','About','Archive'];
- const showAll=!inside&&streetDescent<.06;
+ const showAll=!inside&&descentStage==='street'&&streetDescent<=.01&&t<19.4;
  points.forEach((p,i)=>{
   const b=beaconEls[i];
   if(!b)return;
@@ -1544,6 +1544,8 @@ function schedule(){if(!queued){queued=true;requestAnimationFrame(seek)}}
 
 
 function descentVisual(){
+
+ updateBeacons();
 
  const active=descentStage==='works'||descentStage==='office'||streetDescent>0;
 
