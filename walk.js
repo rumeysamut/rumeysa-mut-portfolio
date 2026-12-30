@@ -891,7 +891,7 @@ function galleryPostPage(p){
   const m=item.type==='vid'?'<video src="'+safeText(item.src)+'#t='+(item.t||0.5)+'" muted playsinline preload="metadata"></video>':'<img src="'+safeText(item.src)+'" alt="" loading="lazy">';
   return '<button type="button" class="gal-thumb'+(i===0?' is-active':'')+'" onclick="selectGallerySlide('+i+')">'+m+'<span class="gal-thumb-check">✓</span>'+(item.type==='vid'?'<span class="gal-thumb-vid">▶</span>':'')+'</button>';
  }).join('');
- const raw=(p.caption||'').replace(/^Photo by @artby_r\.mut on\s*/i,'').replace(/@artby_r\.mut/gi,'').trim();
+ const raw=((isEn?(p.captionEn||p.caption):p.caption)||'').replace(/^Photo by @artby_r\.mut on\s*/i,'').replace(/@artby_r\.mut/gi,'').trim();
  const lines=raw.split('\n'),mainLines=[],tagLines=[];
  for(const ln of lines){if(/^(\s*#\S+\s*)+$/.test(ln)||/^Tags:\s*$/i.test(ln))tagLines.push(ln);else mainLines.push(ln);}
  const mainText=mainLines.join('\n').trim();
