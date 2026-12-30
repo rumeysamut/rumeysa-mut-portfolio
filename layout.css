@@ -178,13 +178,13 @@ html[data-theme=light] .gal-listen-btn:hover{background:rgba(82,11,33,.16)}
 .gal-note-italic{font-style:italic!important;opacity:.84;margin-top:12px!important}
 .gal-info h3{display:none!important}
 .works-dock button,.archive-slide-controls button{font-size:30px!important;line-height:1!important;font-weight:600!important}
-html[data-theme=light] body.office-view main{background:rgba(16,6,10,.46)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:24px}
-html[data-theme=light] :is(.office-preview,body.office-view) :is(h1,h2,h3,h4,p,li,dt,dd,small,span){color:#fff6ea!important;text-shadow:0 2px 12px rgba(0,0,0,.72)}
+html[data-theme=light] body.office-view main{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme=light] :is(.office-preview,body.office-view) :is(h1,h2,h3,h4,p,li,dt,dd,small,span){color:#fff6ea!important;text-shadow:0 2px 14px rgba(0,0,0,.85)}
 html[data-theme=light] body:not(.inside) header{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important}
 html[data-theme=light] body:not(.inside) header::before{content:'';position:absolute;inset:0 0 -22px 0;background:linear-gradient(180deg,rgba(246,236,218,.32) 0%,rgba(246,236,218,.18) 58%,rgba(246,236,218,0) 100%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);pointer-events:none;z-index:-1}
 .archive-text figcaption{font-size:.86rem!important;font-style:italic!important;opacity:.86}
-html[data-theme=light] body.office-view main{background:rgba(16,6,10,.46)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:24px}
-html[data-theme=light] :is(.office-preview,body.office-view) :is(h1,h2,h3,h4,p,li,dt,dd,small,span){color:#fff6ea!important;text-shadow:0 2px 12px rgba(0,0,0,.72)}
+html[data-theme=light] body.office-view main{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme=light] :is(.office-preview,body.office-view) :is(h1,h2,h3,h4,p,li,dt,dd,small,span){color:#fff6ea!important;text-shadow:0 2px 14px rgba(0,0,0,.85)}
 html[data-theme=light] body:not(.inside) header{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:0!important}
 html[data-theme=light] body:not(.inside) header::before{content:'';position:absolute;inset:0 0 -22px 0;background:linear-gradient(180deg,rgba(246,236,218,.32) 0%,rgba(246,236,218,.18) 58%,rgba(246,236,218,0) 100%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);pointer-events:none;z-index:-1}
 .archive-text figcaption{font-size:.86rem!important;font-style:italic!important;opacity:.86}
