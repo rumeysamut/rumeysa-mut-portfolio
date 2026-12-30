@@ -142,6 +142,7 @@ body .workshop-wrap .flow-reading .ludi-step-art.is-deck{max-width:285px}
 #scene video,#descentMedia video{pointer-events:none}
 #scene,#scene canvas,#street video{-webkit-user-select:none;user-select:none}
 body:not(.inside){overflow-anchor:none}
+html,body.inside{overflow-x:clip!important}
 body.inside .archive-slides{touch-action:pan-x pan-y pinch-zoom}
 
 /* Header blur her zaman görünür ve okunaklı kalsın */
