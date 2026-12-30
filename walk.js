@@ -897,7 +897,16 @@ function galleryPostPage(p){
  const mainText=mainLines.join('\n').trim();
  const tagText=tagLines.filter(l=>!/^Tags:\s*$/i.test(l)).join(' ').trim();
  const emptyTxt=isEn?'Notes for this artwork.':'Bu çalışma için açıklama alanı.';
- const infoBody=(mainText?'<p>'+safeText(mainText)+'</p>':'<p class="gal-info-empty">'+emptyTxt+'</p>')+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'');
+ let listenHtml='';
+ const songM=mainText.match(/^[""“]([^""”\n]{2,80})[""”]/);
+ if(songM&&p.category==='guaj'){
+  const titleClean=songM[1].replace(/\*/g,'').trim();
+  const artistM=mainText.match(/\n-\s*([^\n]{2,60})/);
+  const q=encodeURIComponent(titleClean+(artistM?' '+artistM[1].trim():''));
+  const lbl=isEn?'Listen to the song':'Şarkıyı dinle';
+  listenHtml='<div class="gal-listen-row"><a class="gal-listen-btn" href="https://open.spotify.com/search/'+q+'" target="_blank" rel="noopener">♫ '+lbl+' · Spotify</a><a class="gal-listen-btn is-yt" href="https://music.youtube.com/search?q='+q+'" target="_blank" rel="noopener">▶ YouTube</a></div>';
+ }
+ const infoBody=(mainText?'<p>'+safeText(mainText)+'</p>':'<p class="gal-info-empty">'+emptyTxt+'</p>')+listenHtml+(tagText?'<p class="gal-tags">'+safeText(tagText)+'</p>':'');
  const infoNav='<div class="gal-info-nav">'+(prev?'<a class="crumb" href="#galeri-'+safeText(prev.shortcode)+'">'+(isEn?'← Previous':'← Önceki')+'</a>':'<span></span>')+(next?'<a class="crumb" href="#galeri-'+safeText(next.shortcode)+'">'+(isEn?'Next →':'Sonraki →')+'</a>':'<span></span>')+'</div>';
  return link('galeri',isEn?'← Back to Gallery':'← Galeriye dön')+'<div class="gal-showcase" style="margin-top:20px"><aside class="gal-sidebar"><div class="gal-side-head"><p class="gal-side-kicker">'+safeText(catLabel)+'</p></div><div class="gal-thumbs">'+thumbs+'</div></aside><div class="gal-stage-wrap"><div class="gal-stage"><div class="gal-stage-media" id="galStageMedia">'+galRenderSlide(galSlideList[0])+'</div></div></div><div class="gal-info-pane"><div><p class="gal-side-kicker">'+safeText(catLabel)+'</p><h3>'+(isEn?'Artwork Note':'Çalışma Notu')+'</h3>'+infoBody+'</div>'+infoNav+'</div></div>';
 }

@@ -170,6 +170,11 @@ body.workshop-view .workshop-intro p,body.digital-view .workshop-intro p,body.ga
 html[data-theme=light] .ig-tab:hover{background:url(library-figures/smear-burgundy.png?v=5) center/100% 100% no-repeat!important;color:#fff6ea!important}
 .dig-site-link{display:inline-block;margin:-6px 0 18px;font:normal 14px/1.2 Georgia,serif;color:#e5bf68;text-decoration:underline;text-underline-offset:4px}
 html[data-theme=light] .dig-site-link{color:#783344}
+.gal-listen-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.gal-listen-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid rgba(229,191,104,.38);background:rgba(229,191,104,.12);color:#f4dfad;font:normal 12.5px/1 Georgia,serif;text-decoration:none;transition:transform .2s,background .2s}
+.gal-listen-btn:hover{transform:translateY(-1px);background:rgba(229,191,104,.22)}
+html[data-theme=light] .gal-listen-btn{border-color:rgba(82,11,33,.28);background:rgba(82,11,33,.08);color:#520b21}
+html[data-theme=light] .gal-listen-btn:hover{background:rgba(82,11,33,.16)}
 body.workshop-view .ludi-hero{background:transparent!important}
 body.workshop-view .ludi-hero::before,body.workshop-view .ludi-hero::after{background:none!important}
 .archive-text .painted-media,.workshop-wrap .painted-media,.workshop-wrap .ludi-board,.workshop-wrap .ludi-step-art.is-map{padding:0!important;border:0!important;background:transparent!important}
