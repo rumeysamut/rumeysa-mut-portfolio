@@ -917,7 +917,7 @@ const digitalProjects={
  kidosense:{
   tr:{
    name:'KidoSense',logo:'K',
-   tagline:'ToEmotional bünyesinde tasarımcı olarak görev aldığım ve tüm arayüz tasarımlarını üstlendiğim KidoSense; 0–6 yaş çocukların bilişsel, dil, motor ve sosyal-duygusal gelişimini uzman destekli günlük sorular, kişiselleştirilmiş aktiviteler ve aylık raporlarla takip eden, App Store ve Google Play\'de yayında olan yapay zekâ destekli akıllı ebeveynlik uygulamasıdır.',
+   tagline:'ToEmotional bünyesinde tasarımcı olarak görev aldığım ve tüm arayüz tasarımlarını üstlendiğim KidoSense; 0–6 yaş çocukların bilişsel, dil, motor ve sosyal-duygusal gelişimini uzman destekli günlük sorular, kişiselleştirilmiş aktiviteler ve aylık raporlarla takip eden, App Store ve Google Play\'de yayında olan yapay zekâ destekli akıllı ebeveynlik uygulamasıdır. Tüm tasarım ve deneyimi görmek için uygulamayı App Store veya Google Play\'den indirebilirsiniz.',
    url:'https://www.kidosense.com/',
    tags:['App Store & Google Play','UI / UX','ToEmotional','AI Ebeveynlik','0–6 Yaş Gelişim'],
    feats:[['✦','Duyusal Harita'],['◎','Keşif Görevleri'],['❖','AI Chat Bot'],['▲','Raporlar']],
@@ -944,7 +944,7 @@ const digitalProjects={
   },
   en:{
    name:'KidoSense',logo:'K',
-   tagline:'Designed end-to-end during my role as designer at ToEmotional, KidoSense is a published AI-powered smart parenting app on the App Store and Google Play for children aged 0–6—combining expert-backed daily check-ins, personalized play activities, and monthly developmental reports.',
+   tagline:'Designed end-to-end during my role as designer at ToEmotional, KidoSense is a published AI-powered smart parenting app on the App Store and Google Play for children aged 0–6—combining expert-backed daily check-ins, personalized play activities, and monthly developmental reports. Download the app from the App Store or Google Play to explore the full design and experience.',
    url:'https://www.kidosense.com/',
    tags:['App Store & Google Play','UI / UX','ToEmotional','AI Parenting','Child Development'],
    feats:[['✦','Sensory Map'],['◎','Exploration Tasks'],['❖','AI Chat Bot'],['▲','Reports']],
