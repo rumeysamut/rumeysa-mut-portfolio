@@ -164,8 +164,10 @@ body.workshop-view .workshop-intro h1,body.digital-view .workshop-intro h1,body.
 body.workshop-view .workshop-intro p,body.digital-view .workshop-intro p,body.gallery-view .workshop-intro p{max-width:none!important;font-size:clamp(13.5px,1.15vw,16px)!important;white-space:nowrap}
 @media(max-width:1040px){body.workshop-view .workshop-intro h1,body.digital-view .workshop-intro h1,body.gallery-view .workshop-intro h1,body.workshop-view .workshop-intro p,body.digital-view .workshop-intro p,body.gallery-view .workshop-intro p{white-space:normal}}
 .ludi-section-head h2,.dig-sec-head{font-size:clamp(1.1rem,1.55vw,1.38rem)!important;padding:8px 26px!important}
-.project-switch button:hover,.ig-tab:hover{border-color:transparent!important;border-radius:0!important;background:url(library-figures/smear-greige.png?v=5) center/100% 100% no-repeat!important;color:#3b121b!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
-html[data-theme=light] .project-switch button:hover,html[data-theme=light] .ig-tab:hover{background:url(library-figures/smear-burgundy.png?v=5) center/100% 100% no-repeat!important;color:#fff6ea!important}
+.project-switch button[aria-pressed="false"]{background:transparent!important;border-color:transparent!important;filter:none!important}
+.project-switch button[aria-pressed="false"]:hover{opacity:.82}
+.ig-tab:hover{border-color:transparent!important;border-radius:0!important;background:url(library-figures/smear-greige.png?v=5) center/100% 100% no-repeat!important;color:#3b121b!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
+html[data-theme=light] .ig-tab:hover{background:url(library-figures/smear-burgundy.png?v=5) center/100% 100% no-repeat!important;color:#fff6ea!important}
 .dig-site-link{display:inline-block;margin:-6px 0 18px;font:normal 14px/1.2 Georgia,serif;color:#e5bf68;text-decoration:underline;text-underline-offset:4px}
 html[data-theme=light] .dig-site-link{color:#783344}
 body.workshop-view .ludi-hero{background:transparent!important}
