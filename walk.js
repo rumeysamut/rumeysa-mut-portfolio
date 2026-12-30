@@ -418,6 +418,64 @@ const archiveProjects=[
 
  {
 
+  slug:'kentte-planlanmis-bosluklar',
+
+  year:'2026',
+
+  title:'Kentte Planlanmış Boşluklar',
+
+  titleEn:'Planned Voids in the City',
+
+  subtitle:'Çocuklar ve Gençler için Sürdürülebilir ve Katılımcı Kent Tasarımı · İstanbul Planlama Ajansı (İPA)',
+
+  subtitleEn:'Sustainable and Participatory Urban Design for Children and Youth · Istanbul Planning Agency (IPA)',
+
+  coverTr:'archive-assets/planlanmis-bosluklar-01.webp',
+
+  coverEn:'archive-assets/planlanmis-bosluklar-01.webp',
+
+  slides:['archive-assets/planlanmis-bosluklar-01.webp','archive-assets/planlanmis-bosluklar-02.webp','archive-assets/planlanmis-bosluklar-03.webp','archive-assets/planlanmis-bosluklar-04.webp','archive-assets/planlanmis-bosluklar-05.webp','archive-assets/planlanmis-bosluklar-06.webp','archive-assets/planlanmis-bosluklar-07.webp','archive-assets/planlanmis-bosluklar-08.webp','archive-assets/planlanmis-bosluklar-09.webp','archive-assets/planlanmis-bosluklar-10.webp','archive-assets/planlanmis-bosluklar-11.webp','archive-assets/planlanmis-bosluklar-12.webp'],
+
+  bodyTr:[
+
+   {type:'p',text:'23 Mart – 15 Mayıs 2026 tarihleri arasında İstanbul Planlama Ajansı (İPA) tarafından yürütülen “Çocuklar ve Gençler için Sürdürülebilir ve Katılımcı Kent Tasarımı” programı kapsamında geliştirilen Kentte Planlanmış Boşluklar projesi; çocukları yalnızca hazır oyun parklarının pasif kullanıcıları olarak değil, kenti deneyimleyen, kendi oyununu kuran, iz bırakan ve mekânı dönüştürebilen aktif özneler olarak ele alır.'},
+
+   {type:'h2',text:'Mekânsal Yaklaşım: Değişebilir Oyun Boşlukları'},
+
+   {type:'p',text:'Proje, mahalle içinde çocukların gündelik yaşam güzergâhlarına temas eden küçük ve tanımsız kentsel boşlukların; tebeşirle çizilebilen, silinebilen, doğal malzemelerle oynanabilen, çocukların kendi izlerini bırakabildiği ve genç gönüllüler tarafından desteklenen esnek oyun alanlarına dönüşmesini önerir.'},
+
+   {type:'h2',text:'Yöntem ve Süreç'},
+
+   {type:'p',text:'Program süresince proje fikri geliştirme, çocuk odaklı katılım yöntemleri, oyun haritalama, mahalle yürüyüşü, katılımcı tasarım atölyesi, fiziksel çıktı önerisi, genç gönüllülük modeli, paydaş analizi ve raporlama aşamaları kurgulandı. Çalışma, çocukların kentle kurduğu ilişkiyi yalnızca güvenlik çerçevesinden değil; özgürlük, esneklik, katılım, aidiyet ve mekânda iz bırakma kavramları üzerinden yeniden düşünmeyi hedefler.'},
+
+   {type:'h2',text:'Katkı ve Teşekkürler'},
+
+   {type:'p',text:'Programda emeği geçen İstanbul Planlama Ajansı ekibine ve süreç boyunca değerli katkıları için Bahadırhan Gökmen, Berna Övül, Esra Tanyeli ve İlayda Aydan Çelenk’e teşekkürler.'}
+
+  ],
+
+  bodyEn:[
+
+   {type:'p',text:'Developed between March 23 and May 15, 2026 within the Istanbul Planning Agency (IPA) program “Sustainable and Participatory Urban Design for Children and Youth,” Planned Voids in the City reimagines children not merely as passive users of pre-built playgrounds, but as active agents who experience the city, invent play, leave their mark, and transform urban space.'},
+
+   {type:'h2',text:'Spatial Approach: Adaptable Play Voids'},
+
+   {type:'p',text:'The project proposes transforming small, undefined urban voids along children’s everyday neighborhood routes into flexible play spaces—surfaces that can be drawn on and erased, corners for natural loose-part materials, boards for leaving traces, and community-supported environments facilitated by youth volunteers.'},
+
+   {type:'h2',text:'Methodology and Process'},
+
+   {type:'p',text:'Across the program, the proposal integrated concept development, child-centered participation methods, play mapping, neighborhood walks, participatory design workshops, a physical intervention framework, a youth volunteer model, stakeholder analysis, and reporting. The work reframes children’s relationship with the city beyond safety alone—centering freedom, adaptability, participation, belonging, and making one’s mark.'},
+
+   {type:'h2',text:'Acknowledgments'},
+
+   {type:'p',text:'With gratitude to the Istanbul Planning Agency (IPA) team and to Bahadırhan Gökmen, Berna Övül, Esra Tanyeli, and İlayda Aydan Çelenk for their generous guidance and contributions throughout the program.'}
+
+  ]
+
+ },
+
+ {
+
   slug:'mumbai-forum',
 
   year:'2024',
@@ -756,6 +814,13 @@ function archiveProjectBody(p,lang=siteLang){
 
   mediaHtml+='</div><div id="archiveVideoModal" class="archive-video-modal" hidden onclick="if(event.target===this)closeArchiveVideo()"><div class="archive-video-modal-inner"><button type="button" class="archive-video-close" onclick="closeArchiveVideo()">'+closeTxt+'</button><video id="archiveModalPlayer" controls controlsList="nodownload" oncontextmenu="return false" playsinline></video></div></div>';
 
+ }else if(p.slides&&p.slides.length){
+  window.__archSlides=p.slides;
+  window.__archSlideIdx=0;
+  const prevLbl=isEn?'Previous slide':'Önceki slayt';
+  const nextLbl=isEn?'Next slide':'Sonraki slayt';
+  const thumbs=p.slides.map((sl,idx)=>'<button type="button" class="arch-thumb'+(idx===0?' is-active':'')+'" onclick="setArchSlide('+idx+')"><img src="'+safeText(sl)+'" alt="" loading="lazy"></button>').join('');
+  mediaHtml='<div class="archive-slide-deck"><figure class="archive-poster-frame" oncontextmenu="return false"><img id="archSlideImg" src="'+safeText(p.slides[0])+'" alt="'+safeText(isEn?p.titleEn:p.title)+'" draggable="false"></figure><div class="archive-slide-controls"><button type="button" aria-label="'+prevLbl+'" onclick="stepArchSlide(-1)">‹</button><span id="archSlideCount">1 / '+p.slides.length+'</span><button type="button" aria-label="'+nextLbl+'" onclick="stepArchSlide(1)">›</button></div><div class="archive-slide-thumbs">'+thumbs+'</div></div>';
  }else if(p.extraImgs&&p.extraImgs.length){
 
   mediaHtml='<div class="archive-media-stack">';
@@ -790,6 +855,15 @@ window.openArchiveVideo=function(src,poster){
 
 };
 
+window.setArchSlide=function(i){
+ const arr=window.__archSlides||[];if(!arr.length)return;
+ const idx=(i+arr.length)%arr.length;window.__archSlideIdx=idx;
+ const im=document.getElementById('archSlideImg'),cnt=document.getElementById('archSlideCount');
+ if(im)im.src=arr[idx];
+ if(cnt)cnt.textContent=(idx+1)+' / '+arr.length;
+ document.querySelectorAll('.archive-slide-thumbs .arch-thumb').forEach((b,k)=>b.classList.toggle('is-active',k===idx));
+};
+window.stepArchSlide=function(d){window.setArchSlide((window.__archSlideIdx||0)+d);};
 window.closeArchiveVideo=function(){
 
  const m=document.getElementById('archiveVideoModal'),v=document.getElementById('archiveModalPlayer');
