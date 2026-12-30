@@ -176,6 +176,13 @@ html[data-theme=light] .dig-site-link{color:#783344}
 html[data-theme=light] .gal-listen-btn{border-color:rgba(82,11,33,.28);background:rgba(82,11,33,.08);color:#520b21}
 html[data-theme=light] .gal-listen-btn:hover{background:rgba(82,11,33,.16)}
 .gal-note-italic{font-style:italic!important;opacity:.84;margin-top:12px!important}
+.gal-info,.gal-rail,.dig-grid-3{scrollbar-width:thin;scrollbar-color:rgba(229,191,104,.45) transparent}
+html[data-theme=light] .gal-info,html[data-theme=light] .gal-rail,html[data-theme=light] .dig-grid-3{scrollbar-color:rgba(82,11,33,.32) transparent}
+:is(.gal-info,.gal-rail,.dig-grid-3)::-webkit-scrollbar{width:5px;height:5px}
+:is(.gal-info,.gal-rail,.dig-grid-3)::-webkit-scrollbar-track{background:transparent}
+:is(.gal-info,.gal-rail,.dig-grid-3)::-webkit-scrollbar-thumb{background:rgba(229,191,104,.45);border-radius:999px}
+html[data-theme=light] :is(.gal-info,.gal-rail,.dig-grid-3)::-webkit-scrollbar-thumb{background:rgba(82,11,33,.32)}
+:is(.gal-info,.gal-rail,.dig-grid-3)::-webkit-scrollbar-button{display:none}
 body.workshop-view .ludi-hero{background:transparent!important}
 body.workshop-view .ludi-hero::before,body.workshop-view .ludi-hero::after{background:none!important}
 .archive-text .painted-media,.workshop-wrap .painted-media,.workshop-wrap .ludi-board,.workshop-wrap .ludi-step-art.is-map{padding:0!important;border:0!important;background:transparent!important}
