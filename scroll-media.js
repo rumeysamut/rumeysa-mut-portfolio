@@ -14,6 +14,7 @@ class ScrollFilm {
   this.frameTime = 0;
   video.addEventListener('loadedmetadata', () => this.seekVideo());
   video.addEventListener('loadeddata', () => this.onFrame());
+  video.addEventListener('canplay', () => this.onFrame());
   video.addEventListener('seeked', () => this.onFrame());
   video.addEventListener('error', () => {
    if (!this.name || !video.getAttribute('src')) return;
@@ -61,8 +62,8 @@ class ScrollFilm {
  seekVideo(){
   const v=this.video;
   if(this.failed || !v.readyState || !Number.isFinite(v.duration) || v.seeking) return false;
-  const target=Math.max(0, Math.min(v.duration-.045, this.target));
-  if(Math.abs(v.currentTime-target)>.021) {
+  const target=Math.max(0.001, Math.min(v.duration-.045, this.target));
+  if(Math.abs(v.currentTime-target)>.021 || (!this.ready && v.currentTime===0 && target<=0.021)) {
    try{v.currentTime=target}catch{this.failed=true}
    return false;
   }
