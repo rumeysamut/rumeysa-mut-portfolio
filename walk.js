@@ -1240,6 +1240,43 @@ function drawHaze(){
 
 }
 
+let beaconEls=[];
+function ensureBeacons(){
+ if(beaconEls.length||!scene)return;
+ const layer=document.createElement('div');
+ layer.id='streetBeacons';
+ layer.className='street-beacons';
+ beaconEls=names.map((nm,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='street-beacon';
+  b.innerHTML='<span class="beacon-label"></span><span class="beacon-dot"></span>';
+  b.addEventListener('click',e=>{e.stopPropagation();location.hash=ids[i];});
+  layer.appendChild(b);
+  return b;
+ });
+ scene.appendChild(layer);
+}
+function updateBeacons(){
+ ensureBeacons();
+ const en=(typeof siteLang!=='undefined'&&siteLang==='en');
+ const enNames=['Workshop','Library','Gallery','Digital Works','About','Archive'];
+ const showAll=!inside&&streetDescent<.06;
+ points.forEach((p,i)=>{
+  const b=beaconEls[i];
+  if(!b)return;
+  if(!showAll||!p||p[4]<=0||p[0]>=480){b.classList.remove('is-on','is-hover');return;}
+  const cx=(p[0]+p[2]+p[4]+p[6]+p[8])/5;
+  const cy=(p[1]+p[3]+p[5]+p[7]+p[9])/5;
+  const px=cx/480*100, py=cy/270*100;
+  if(px<4||px>96||py<8||py>92){b.classList.remove('is-on','is-hover');return;}
+  b.style.left=px.toFixed(2)+'%';
+  b.style.top=py.toFixed(2)+'%';
+  b.querySelector('.beacon-label').textContent=(en?enNames[i]:names[i])+' →';
+  b.classList.add('is-on');
+  b.classList.toggle('is-hover',active===i);
+ });
+}
 function layout(){
 
 drawHaze()
@@ -1248,7 +1285,7 @@ points=tracks.map(rows=>{let k=Math.min(Math.floor(t/2),rows.length-1),a=rows[k]
 
 return a.map((z,j)=>z+(b[j]-z)*(t/2-k))})
 
-glow();$('#meter').style.width=t*5+'%'
+glow();updateBeacons();$('#meter').style.width=t*5+'%'
 
 hint.hidden=t>.4&&t<19.92
 
@@ -1278,7 +1315,7 @@ clearFocus();layout();if(!inside && streetFilm.name)onScroll()
 
 function clearFocus(){
 
-clearTimeout(hoverTimer);waiting=-1;active=-1;$('#focusLight').style.opacity=0;if(points.length)glow();label.classList.remove('on');veil.style.opacity=0;street.style.cursor='';hint.style.opacity=1
+clearTimeout(hoverTimer);waiting=-1;active=-1;$('#focusLight').style.opacity=0;if(points.length)glow();label.classList.remove('on');veil.style.opacity=0;street.style.cursor='';hint.style.opacity=1;beaconEls.forEach(b=>b.classList.remove('is-hover'))
 
 }
 
@@ -1382,7 +1419,7 @@ label.style.left=clamp(half,box.left+p[10]*box.width/480,innerWidth-half)+'px'
 
 label.style.top=clamp(170,box.top+p[11]*box.height/270,innerHeight-30)+'px'
 
-label.classList.add('on');street.style.cursor='pointer';hint.style.opacity=0
+label.classList.add('on');beaconEls.forEach((b,idx)=>b.classList.toggle('is-hover',idx===active));street.style.cursor='pointer';hint.style.opacity=0
 
 }
 
