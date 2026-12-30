@@ -1339,7 +1339,8 @@ function updateBeacons(){
  ensureBeacons();
  const en=(typeof siteLang!=='undefined'&&siteLang==='en');
  const enNames=['Workshop','Library','Gallery','Digital Works','About','Archive'];
- const showAll=!inside&&descentStage==='street'&&streetDescent<=.01&&t<19.4;
+ const maxT=(document.documentElement.dataset.theme==='light')?8.2:19.4;
+ const showAll=!inside&&descentStage==='street'&&streetDescent<=.01&&t<maxT;
  points.forEach((p,i)=>{
   const b=beaconEls[i];
   if(!b)return;
