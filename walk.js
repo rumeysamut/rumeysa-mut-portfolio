@@ -968,7 +968,7 @@ window.openArchiveVideo=function(src,poster){
 
  if(!m||!v)return;
 
- v.poster=poster||'';v.src=src;m.hidden=false;v.play().catch(()=>{});
+ if(m.parentNode!==document.body)document.body.appendChild(m);v.poster=poster||'';v.src=src;v.load();m.hidden=false;v.play().catch(()=>{});
 
 };
 

@@ -483,3 +483,5 @@ html[data-theme=light] .sf-deck-nav button{border-color:rgba(82,11,33,.32);backg
 .sf-deck-nav span{font:normal 13px/1 Georgia,serif;letter-spacing:.08em;color:#f0dfbf;min-width:46px;text-align:center}
 html[data-theme=light] .sf-deck-nav span{color:#520b21}
 .office-actions{flex-wrap:wrap;justify-content:center}
+.archive-video-modal{z-index:9998!important}
+.archive-video-modal video{position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-height:84dvh!important;display:block!important}
