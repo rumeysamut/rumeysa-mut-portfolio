@@ -1086,8 +1086,7 @@ else if(n===2){
 else if(n>=0){
 
 html=link('calismalar','Çalışmalar')+'<h1>'+names[n]+'</h1><p>'+desc[n]+'</p>'
-
-else html+='<div class="list">'+works.map(([slug,section,name,type,intro],i)=>n===section?'<a class="card" href="#'+slug+'">'+art(i)+'<small>'+type+'</small><h2>'+name+'</h2><p>'+intro+'</p><span class="more">İncele</span></a>':'').join('')+'</div>'
+html+='<div class="list">'+works.map(([slug,section,name,type,intro],i)=>n===section?'<a class="card" href="#'+slug+'">'+art(i)+'<small>'+type+'</small><h2>'+name+'</h2><p>'+intro+'</p><span class="more">İncele</span></a>':'').join('')+'</div>'
 
 }else if(j>=0){
 
