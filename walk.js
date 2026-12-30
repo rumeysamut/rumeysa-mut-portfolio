@@ -520,6 +520,66 @@ const archiveProjects=[
 
  {
 
+  slug:'buyukcekmece-c40',
+
+  year:'2025',
+
+  title:'Büyükçekmece Gölü Doğal Yaşam Parkı',
+
+  titleEn:'Büyükçekmece Lake Natural Habitat Park',
+
+  subtitle:'C40 Cities & İBB · Students Reinventing Cities Yarışması · Urban Mavericks',
+
+  subtitleEn:'C40 Cities & IMM · Students Reinventing Cities Competition · Urban Mavericks',
+
+  team:'Urban Mavericks — Rumeysa Mut, Hilal Atalay, Hamide Sena Şiranlı, Sude Naz Yumrukçal, Özgür Ekin Denli',
+
+  coverTr:'archive-assets/buyukcekmece-01.webp',
+
+  coverEn:'archive-assets/buyukcekmece-01.webp',
+
+  slides:['archive-assets/buyukcekmece-01.webp','archive-assets/buyukcekmece-02.webp','archive-assets/buyukcekmece-03.webp','archive-assets/buyukcekmece-04.webp','archive-assets/buyukcekmece-05.webp','archive-assets/buyukcekmece-06.webp','archive-assets/buyukcekmece-07.webp','archive-assets/buyukcekmece-08.webp','archive-assets/buyukcekmece-09.webp','archive-assets/buyukcekmece-10.webp','archive-assets/buyukcekmece-11.webp','archive-assets/buyukcekmece-12.webp','archive-assets/buyukcekmece-13.webp','archive-assets/buyukcekmece-14.webp','archive-assets/buyukcekmece-15.webp'],
+
+  bodyTr:[
+
+   {type:'p',text:'C40 Cities ve İstanbul Büyükşehir Belediyesi (İBB) iş birliğiyle düzenlenen Students Reinventing Cities yarışmasına Urban Mavericks ekibi olarak “Büyükçekmece Lake Natural Habitat Park” projesiyle katıldık. Sürdürülebilir ve kapsayıcı bir kentsel gelecek vizyonu ortaya koyan proje, C40 Cities tarafından katılım sertifikasıyla belgelendirildi.'},
+
+   {type:'h2',text:'Suyun Hafızasında Kıyı ve Mekânsal Kurgu'},
+
+   {type:'p',text:'İstanbul’un batı eşiğinde kuzey ormanları ile Marmara Denizi arasında kritik bir ekolojik koridor oluşturan Büyükçekmece Gölü kıyısı; Doğal Kuşak, Doğa ile Temas Alanı, Göl-Kent Etkileşim Koridoru ve Mahalle Yeşil Entegrasyon Alanı olmak üzere dört kademeli alt bölgeye ayrıldı. Amaç, kentsel baskı altındaki hassas göl ekosistemini korurken kıyı yaşamını herkes için erişilebilir kılmaktır.'},
+
+   {type:'h2',text:'Yağmur Suyu Yönetimi ve Düşük Karbonlu Hareketlilik'},
+
+   {type:'p',text:'Doğa temelli çözümler kapsamında yağmur bahçeleri, biyolojik hendekler (bioswale), geçirgen zeminler, yeşil çatılar, topluluk bostanları ve kompost alanları kurgulandı. Bayrak Caddesi, Atatürk Caddesi ve Çatalca Yolu; yaya ve bisiklet öncelikli, gündüz araç trafiğine kapatılan veya sakinleştirilen, cephe iyileştirmeleriyle desteklenen sosyal ve ekolojik koridorlar olarak yeniden tasarlandı.'},
+
+   {type:'h2',text:'Çevresel ve Toplumsal Katkı'},
+
+   {type:'p',text:'Botanik eğitim alanı, değerler galerisi, kuş gözlem noktaları, doğal çocuk oyun alanları ve yerel üretici pazarıyla proje; iklim dirençliliğini, kısa tedarik zincirlerini, döngüsel ekonomiyi ve kuşaklar arası kamusal etkileşimi bir araya getiren bütüncül bir yeşil dönüşüm modeli sunar.'}
+
+  ],
+
+  bodyEn:[
+
+   {type:'p',text:'Developed by Team Urban Mavericks for the Students Reinventing Cities competition hosted by C40 Cities and Istanbul Metropolitan Municipality (IMM), “Büyükçekmece Lake Natural Habitat Park” was recognized with a Certificate of Participation by C40 Cities for its creative vision toward a sustainable and inclusive urban future.'},
+
+   {type:'h2',text:'In the Memory of Water & Spatial Configuration'},
+
+   {type:'p',text:'Positioned on Istanbul’s western threshold as a vital ecological corridor between the northern forests and the Marmara Sea, the Büyükçekmece lakeshore is organized into four gradual sub-zones: Natural Belt, Nature Contact Area, Lake-City Interaction Corridor, and Neighborhood Green Integration Area—balancing ecological preservation with inclusive waterfront access.'},
+
+   {type:'h2',text:'Stormwater Management & Low-Carbon Mobility'},
+
+   {type:'p',text:'Nature-based infrastructure—including rain gardens, bioswales, permeable pavements, green roofs, community gardens, and composting hubs—places rainwater recovery at the core of the masterplan. Bayrak Street, Atatürk Street, and Çatalca Road are reimagined as pedestrian- and bicycle-priority corridors featuring daytime car-free hours, filtration planting, and facade upgrades.'},
+
+   {type:'h2',text:'Environmental & Community Impact'},
+
+   {type:'p',text:'Integrating a botanical education center, values gallery, birdwatching terraces, nature-based playgrounds, and a local producers’ market, the proposal unites climate resilience, circular economy principles, and intergenerational public life along the shore.'}
+
+  ]
+
+ },
+
+ {
+
   slug:'mumbai-forum',
 
   year:'2024',
