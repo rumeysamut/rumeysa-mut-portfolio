@@ -177,6 +177,7 @@ html[data-theme=light] .gal-listen-btn{border-color:rgba(82,11,33,.28);backgroun
 html[data-theme=light] .gal-listen-btn:hover{background:rgba(82,11,33,.16)}
 .gal-note-italic{font-style:italic!important;opacity:.84;margin-top:12px!important}
 .gal-info h3{display:none!important}
+.works-dock button,.archive-slide-controls button{font-size:30px!important;line-height:1!important;font-weight:600!important}
 .gal-info,.gal-rail,.dig-grid-3{scrollbar-width:thin;scrollbar-color:rgba(229,191,104,.45) transparent}
 html[data-theme=light] .gal-info,html[data-theme=light] .gal-rail,html[data-theme=light] .dig-grid-3{scrollbar-color:rgba(82,11,33,.32) transparent}
 :is(.gal-info,.gal-rail,.dig-grid-3)::-webkit-scrollbar{width:5px;height:5px}
