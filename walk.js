@@ -1250,7 +1250,7 @@ function ensureBeacons(){
   const b=document.createElement('button');
   b.type='button';
   b.className='street-beacon';
-  b.innerHTML='<span class="beacon-label"></span><span class="beacon-dot"></span>';
+  b.innerHTML='<span class="beacon-label"></span><span class="beacon-ray"></span><span class="beacon-dot"></span>';
   b.addEventListener('click',e=>{e.stopPropagation();location.hash=ids[i];});
   layer.appendChild(b);
   return b;
@@ -1272,7 +1272,7 @@ function updateBeacons(){
   if(px<4||px>96||py<8||py>92){b.classList.remove('is-on','is-hover');return;}
   b.style.left=px.toFixed(2)+'%';
   b.style.top=py.toFixed(2)+'%';
-  b.querySelector('.beacon-label').textContent=(en?enNames[i]:names[i])+' →';
+  b.querySelector('.beacon-label').textContent=(en?enNames[i]:names[i]);
   b.classList.add('is-on');
   b.classList.toggle('is-hover',active===i);
  });
