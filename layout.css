@@ -193,18 +193,18 @@ html[data-theme=light] body:not(.inside) header::before{content:'';position:abso
 .gal-info-pane::-webkit-scrollbar-thumb,.gal-sidebar::-webkit-scrollbar-thumb,.gal-thumbs::-webkit-scrollbar-thumb,.dig-grid-3::-webkit-scrollbar-thumb{background:rgba(229,191,104,.5);border-radius:999px}
 html[data-theme=light] .gal-info-pane::-webkit-scrollbar-thumb,html[data-theme=light] .gal-sidebar::-webkit-scrollbar-thumb,html[data-theme=light] .gal-thumbs::-webkit-scrollbar-thumb,html[data-theme=light] .dig-grid-3::-webkit-scrollbar-thumb{background:rgba(82,11,33,.36)}
 .gal-info-pane::-webkit-scrollbar-button,.gal-sidebar::-webkit-scrollbar-button,.gal-thumbs::-webkit-scrollbar-button,.dig-grid-3::-webkit-scrollbar-button{display:none;width:0;height:0}
-@keyframes streetHaloInner{0%{transform:scale(1);opacity:.48}100%{transform:scale(3);opacity:0}}
-@keyframes streetHaloOuter{0%{transform:scale(1.2);opacity:.34}100%{transform:scale(5);opacity:0}}
+@keyframes streetHaloInner{0%{transform:scale(1);opacity:.62}100%{transform:scale(3.4);opacity:0}}
+@keyframes streetHaloOuter{0%{transform:scale(1.2);opacity:.44}100%{transform:scale(5.4);opacity:0}}
 .street-beacons{position:absolute;inset:0;pointer-events:none;z-index:8}
 body.inside .street-beacons,body.works-view .street-beacons,body.office-view .street-beacons{display:none!important}
-.street-beacon{position:absolute;transform:translate(-50%,-100%);margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 14px 4px;border:0;background:transparent;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .28s ease}
+.street-beacon{position:absolute;transform:translate(-50%,-100%);margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 18px 4px;border:0;background:transparent;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .28s ease}
 .street-beacon.is-on{opacity:1;pointer-events:auto}
-.street-beacon .beacon-dot{position:relative;width:7px;height:7px;border-radius:999px;background:rgba(255,241,204,.74);box-shadow:0 0 8px rgba(229,191,104,.45);flex-shrink:0}
+.street-beacon .beacon-dot{position:relative;width:11px;height:11px;border-radius:999px;background:rgba(255,241,204,.82);box-shadow:0 0 12px rgba(229,191,104,.62);flex-shrink:0}
 .street-beacon .beacon-dot::before,.street-beacon .beacon-dot::after{content:'';position:absolute;inset:0;border-radius:999px;pointer-events:none}
-.street-beacon .beacon-dot::before{background:radial-gradient(circle,rgba(245,212,135,.38) 0%,rgba(229,191,104,.18) 65%,transparent 100%);border:1px solid rgba(255,235,180,.38);animation:streetHaloInner 2.8s cubic-bezier(.18,.62,.35,1) infinite}
-.street-beacon .beacon-dot::after{background:radial-gradient(circle,rgba(255,238,195,.22) 0%,rgba(229,191,104,.08) 70%,transparent 100%);border:1px solid rgba(255,238,195,.24);animation:streetHaloOuter 2.8s cubic-bezier(.18,.62,.35,1) .75s infinite}
-.street-beacon .beacon-ray{width:1.5px;height:52px;background:linear-gradient(to top,rgba(255,238,190,.85) 0%,rgba(229,191,104,.55) 65%,rgba(229,191,104,0) 100%);box-shadow:0 0 10px rgba(255,225,150,.55);transform-origin:bottom center;transform:scaleY(0);opacity:0;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .26s ease;margin-bottom:4px}
-.street-beacon .beacon-label{padding:0 0 6px;border:0;background:transparent;color:#fff7e4;font:normal 15px/1.1 Georgia,serif;letter-spacing:.08em;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.92),0 0 18px rgba(229,191,104,.6);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .28s ease .06s,transform .32s cubic-bezier(.22,1,.36,1) .04s}
+.street-beacon .beacon-dot::before{background:radial-gradient(circle,rgba(245,212,135,.48) 0%,rgba(229,191,104,.22) 65%,transparent 100%);border:1.2px solid rgba(255,235,180,.52);animation:streetHaloInner 2.8s cubic-bezier(.18,.62,.35,1) infinite}
+.street-beacon .beacon-dot::after{background:radial-gradient(circle,rgba(255,238,195,.3) 0%,rgba(229,191,104,.12) 70%,transparent 100%);border:1.2px solid rgba(255,238,195,.34);animation:streetHaloOuter 2.8s cubic-bezier(.18,.62,.35,1) .75s infinite}
+.street-beacon .beacon-ray{width:2px;height:68px;background:linear-gradient(to top,rgba(255,238,190,.92) 0%,rgba(229,191,104,.65) 68%,rgba(229,191,104,0) 100%);box-shadow:0 0 12px rgba(255,225,150,.68);transform-origin:bottom center;transform:scaleY(0);opacity:0;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .26s ease;margin-bottom:6px}
+.street-beacon .beacon-label{padding:0 0 8px;border:0;background:transparent;color:#fff7e4;font:normal clamp(20px,2.2vw,28px)/1.1 Georgia,serif;letter-spacing:.06em;white-space:nowrap;text-shadow:0 3px 16px rgba(0,0,0,.95),0 0 22px rgba(229,191,104,.65);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .28s ease .06s,transform .32s cubic-bezier(.22,1,.36,1) .04s}
 html[data-theme=light] .street-beacon .beacon-label{color:#fff9ec;text-shadow:0 2px 12px rgba(26,7,12,.92),0 0 14px rgba(43,13,23,.75)}
 .street-beacon:hover .beacon-ray,.street-beacon:focus-visible .beacon-ray,.street-beacon.is-hover .beacon-ray{transform:scaleY(1);opacity:1}
 .street-beacon:hover .beacon-label,.street-beacon:focus-visible .beacon-label,.street-beacon.is-hover .beacon-label{opacity:1;transform:translateY(0)}
