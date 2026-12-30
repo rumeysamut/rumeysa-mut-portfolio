@@ -225,7 +225,7 @@ html[data-theme=light] .arch-thumb:hover,html[data-theme=light] .arch-thumb.is-a
 .sf-kicker-line{white-space:nowrap;max-width:none!important;width:auto!important;overflow:visible!important;margin:0 0 12px}
 .sf-hero h1{margin:0 0 8px;font:normal clamp(2.1rem,3.6vw,3.1rem)/1.08 Georgia,serif}
 .sf-hero h2{margin:0 0 10px;font:normal clamp(1.2rem,1.8vw,1.55rem)/1.3 Georgia,serif;opacity:.9}
-.sf-hero-p,.sf-how-p{max-width:78ch;font:normal 15.5px/1.72 Georgia,serif;margin:0 0 14px}
+.sf-hero-p,.sf-how-p{max-width:none!important;width:100%;font:normal 15.5px/1.72 Georgia,serif;margin:0 0 14px}
 .sf-section{margin:46px 0 0;padding-top:28px;border-top:1px solid rgba(255,244,220,.14)}
 html[data-theme=light] .sf-section{border-top-color:rgba(82,11,33,.14)}
 .sf-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
@@ -254,7 +254,7 @@ html[data-theme=light] .sf-fan-card:hover,html[data-theme=light] .sf-fan-card.is
 .sf-kicker-line{white-space:nowrap;max-width:none!important;width:auto!important;overflow:visible!important;margin:0 0 12px}
 .sf-hero h1{margin:0 0 8px;font:normal clamp(2.1rem,3.6vw,3.1rem)/1.08 Georgia,serif}
 .sf-hero h2{margin:0 0 10px;font:normal clamp(1.2rem,1.8vw,1.55rem)/1.3 Georgia,serif;opacity:.9}
-.sf-hero-p,.sf-how-p{max-width:78ch;font:normal 15.5px/1.72 Georgia,serif;margin:0 0 14px}
+.sf-hero-p,.sf-how-p{max-width:none!important;width:100%;font:normal 15.5px/1.72 Georgia,serif;margin:0 0 14px}
 .sf-section{margin:46px 0 0;padding-top:28px;border-top:1px solid rgba(255,244,220,.14)}
 html[data-theme=light] .sf-section{border-top-color:rgba(82,11,33,.14)}
 .sf-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
@@ -306,7 +306,7 @@ html[data-theme=light] .arch-thumb:hover,html[data-theme=light] .arch-thumb.is-a
 .sf-kicker-line{white-space:nowrap;max-width:none!important;width:auto!important;overflow:visible!important;margin:0 0 12px}
 .sf-hero h1{margin:0 0 8px;font:normal clamp(2.1rem,3.6vw,3.1rem)/1.08 Georgia,serif}
 .sf-hero h2{margin:0 0 10px;font:normal clamp(1.2rem,1.8vw,1.55rem)/1.3 Georgia,serif;opacity:.9}
-.sf-hero-p,.sf-how-p{max-width:78ch;font:normal 15.5px/1.72 Georgia,serif;margin:0 0 14px}
+.sf-hero-p,.sf-how-p{max-width:none!important;width:100%;font:normal 15.5px/1.72 Georgia,serif;margin:0 0 14px}
 .sf-section{margin:46px 0 0;padding-top:28px;border-top:1px solid rgba(255,244,220,.14)}
 html[data-theme=light] .sf-section{border-top-color:rgba(82,11,33,.14)}
 .sf-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
@@ -335,7 +335,7 @@ html[data-theme=light] .sf-fan-card:hover,html[data-theme=light] .sf-fan-card.is
 .sf-kicker-line{white-space:nowrap;max-width:none!important;width:auto!important;overflow:visible!important;margin:0 0 12px}
 .sf-hero h1{margin:0 0 8px;font:normal clamp(2.1rem,3.6vw,3.1rem)/1.08 Georgia,serif}
 .sf-hero h2{margin:0 0 10px;font:normal clamp(1.2rem,1.8vw,1.55rem)/1.3 Georgia,serif;opacity:.9}
-.sf-hero-p,.sf-how-p{max-width:78ch;font:normal 15.5px/1.72 Georgia,serif;margin:0 0 14px}
+.sf-hero-p,.sf-how-p{max-width:none!important;width:100%;font:normal 15.5px/1.72 Georgia,serif;margin:0 0 14px}
 .sf-section{margin:46px 0 0;padding-top:28px;border-top:1px solid rgba(255,244,220,.14)}
 html[data-theme=light] .sf-section{border-top-color:rgba(82,11,33,.14)}
 .sf-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
