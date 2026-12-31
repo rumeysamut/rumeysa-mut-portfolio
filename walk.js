@@ -56,7 +56,7 @@ const link=(id,title)=>'<a class="crumb" href="#'+id+'">'+title+'</a>'
 
 
 
-const email='rumeysa.eby@gmail.com',linkedin='https://www.linkedin.com/in/rumeysa-mut'
+const email='rumeysa.eby@gmail.com',linkedin='https://www.linkedin.com/in/rumeysamut/'
 
 const workshopDeckPaths={"deck-en-advocacy.webp":"workshop-assets/deck-en-advocacy.webp","deck-en-hero.webp":"workshop-assets/deck-en-hero.webp","deck-en-process.webp":"workshop-assets/deck-en-process.webp","deck-en-projects.webp":"workshop-assets/deck-en-projects.webp","deck-en-repair.webp":"workshop-assets/deck-en-repair.webp","deck-en-risks.webp":"workshop-assets/deck-en-risks.webp","deck-en-roles.webp":"workshop-assets/deck-en-roles.webp","deck-tr-advocacy.webp":"workshop-assets/deck-tr-advocacy.webp","deck-tr-hero.webp":"workshop-assets/deck-tr-hero.webp","deck-tr-process.webp":"workshop-assets/deck-tr-process.webp","deck-tr-projects.webp":"workshop-assets/deck-tr-projects.webp","deck-tr-repair.webp":"workshop-assets/deck-tr-repair.webp","deck-tr-risks.webp":"workshop-assets/deck-tr-risks.webp","deck-tr-roles.webp":"workshop-assets/deck-tr-roles.webp"};
 
